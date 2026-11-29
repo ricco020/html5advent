@@ -7,6 +7,20 @@ const { cluster, locale = 'en', badge = true, src = '', pos = '' } = Astro.props
 const q = src ? `?src=${encodeURIComponent(src)}&pos=${encodeURIComponent(pos || 'card')}` : '';
 const offer = cluster ? offerForCluster(cluster) : null;
 const a = offer?.angle?.[locale] || offer?.angle?.en;
+// Black Friday Contabo lu le 29/11/2026 sur contabo.com/en/black-friday/ (contabo-lire.py) :
+// Cloud VPS Plus 2 a 7,20 EUR/mois au lieu de 9,00 EUR, pour les 24 premiers mois.
+// Evalue au build, disparait seul a tout build apres le 03/12 00h (meme fenetre que le lien CJ 17389597).
+const BF_ON = offer?.slug === 'contabo'
+  && Date.now() >= Date.parse('2026-11-25T00:00:00+01:00')
+  && Date.now() < Date.parse('2026-12-03T00:00:00+01:00');
+const BF = {
+  en: 'Black Friday (checked 29 Nov 2026): Cloud VPS Plus 2 at €7.20/month instead of €9.00 for the first 24 months. Limited-time offer, confirm the price on Contabo before ordering.',
+  fr: 'Black Friday (relevé le 29/11/2026) : Cloud VPS Plus 2 à 7,20 €/mois au lieu de 9,00 € pendant les 24 premiers mois. Offre limitée dans le temps, vérifiez le prix chez Contabo avant de commander.',
+  es: 'Black Friday (comprobado el 29/11/2026): Cloud VPS Plus 2 a 7,20 €/mes en lugar de 9,00 € durante los primeros 24 meses. Oferta por tiempo limitado, confirma el precio en Contabo antes de pedir.',
+  de: 'Black Friday (geprüft am 29.11.2026): Cloud VPS Plus 2 für 7,20 €/Monat statt 9,00 € in den ersten 24 Monaten. Zeitlich begrenzt, prüfe den Preis bei Contabo vor der Bestellung.',
+  it: 'Black Friday (verificato il 29/11/2026): Cloud VPS Plus 2 a 7,20 €/mese invece di 9,00 € per i primi 24 mesi. Offerta a tempo limitato, controlla il prezzo su Contabo prima di ordinare.',
+  pt: 'Black Friday (verificado a 29/11/2026): Cloud VPS Plus 2 a 7,20 €/mês em vez de 9,00 € nos primeiros 24 meses. Oferta por tempo limitado, confirme o preço na Contabo antes de encomendar.',
+}[locale] || '';
 
 const T = {
   en: { reco: 'Recommended for this guide', btn: 'Visit', aff: 'Affiliate link - supports the site at no extra cost to you.' },
@@ -24,6 +38,7 @@ const T = {
       <div class="reco__txt">
         <p class="reco__q">{a.title}</p>
         <p class="reco__sub">{a.sub}</p>
+        {BF_ON && BF && <p class="reco__bf">{BF}</p>}
       </div>
       <a class="reco__btn" href={`/go/${offer.slug}${q}`} rel="nofollow sponsored">{`${T.btn} ${offer.label} →`}</a>
     </div>
@@ -52,5 +67,6 @@ const T = {
     transition: background-color .15s ease;
   }
   .reco__btn:hover { background: #ffb940; }
+  .reco__bf { margin: .55rem 0 0; font-size: .9rem; color: var(--ink); border-left: 3px solid var(--accent-amber); padding-left: .6rem; }
   .reco__aff { margin: 1rem 0 0; font-size: .72rem; color: var(--muted); font-family: var(--mono); }
 </style>
