@@ -92,6 +92,7 @@ const year = 2026;
         <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a>
         <a href={localePath(lang, 'guides')}>{t(lang, 'guides')}</a>
         <a href={localePath(lang, 'tools')}>Tools</a>
+        <a href={`https://wg.vpnsmith.com/?ref=h5-nav-${lang}&utm_source=html5advent&utm_medium=nav`}>WG Manager</a>
       </nav>
       <div class="langs" aria-label="Language">
         {LOCALES.map((l) => (
@@ -104,7 +105,7 @@ const year = 2026;
 
     <footer class="site-foot">
       <p class="disclosure">{t(lang, 'disclosure')}</p>
-      <p class="meta">© {year} HTML5 Advent · <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></p>
+      <p class="meta">© {year} HTML5 Advent · <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href={`https://wg.vpnsmith.com/?ref=h5-footer-${lang}&utm_source=html5advent&utm_medium=footer`}>WG Manager</a></p>
     </footer>
 
     <script is:inline>
