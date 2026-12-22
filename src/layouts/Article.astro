@@ -132,9 +132,9 @@ const HOSTING_RELATED = {
   'managed-wordpress-hosting': ['wordpress-vps', 'best-hosting-for-woocommerce', 'best-hosting-for-small-business', 'php-hosting'],
   'best-hosting-for-woocommerce': ['wordpress-vps', 'managed-wordpress-hosting', 'best-hosting-for-small-business', 'php-hosting'],
   'best-hosting-for-small-business': ['managed-wordpress-hosting', 'best-hosting-for-woocommerce', 'cloud-hosting', 'how-much-does-a-vps-cost'],
-  'best-hosting-for-laravel': ['php-hosting', 'vps-hosting', 'best-cheap-vps', 'contabo-review'],
+  'best-hosting-for-laravel': ['php-hosting', 'vps-hosting', 'best-cheap-vps', 'best-hosting-for-small-business'],
   'best-hosting-for-nextjs': ['nodejs-hosting', 'astro-hosting', 'static-website-hosting', 'vps-hosting'],
-  'astro-hosting': ['static-website-hosting', 'best-hosting-for-nextjs', 'nodejs-hosting', 'web-hosting-for-developers'],
+  'astro-hosting': ['static-website-hosting', 'best-hosting-for-nextjs', 'nodejs-hosting', 'best-hosting-for-small-business'],
   'static-website-hosting': ['astro-hosting', 'web-hosting-for-developers', 'best-cheap-vps', 'nodejs-hosting'],
   'web-hosting-for-developers': ['vps-hosting', 'nodejs-hosting', 'best-hosting-for-laravel', 'best-cheap-vps'],
   'cloud-hosting': ['vps-vs-cloud-hosting', 'vps-hosting', 'how-much-does-a-vps-cost', 'best-hosting-for-small-business'],
@@ -145,7 +145,7 @@ if (cat === 'hosting' && HOSTING_RELATED[slug]) {
   related = [...picked, ...sameCat.filter((g) => !picked.includes(g))].slice(0, 4);
 }
 if (cat !== 'hosting') {
-  const pool = DEPLOY_POOL.map((s) => inLang.find((g) => g.slug === s)).filter(Boolean);
+  const pool = (slug === 'indexeddb-tutorial' ? ['best-hosting-for-small-business'] : DEPLOY_POOL).map((s) => inLang.find((g) => g.slug === s)).filter(Boolean);
   if (pool.length) {
     const h = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     const pick = pool[h % pool.length];

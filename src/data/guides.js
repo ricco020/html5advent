@@ -122,7 +122,7 @@ export const GUIDES = [
     title: { en: 'Managed WordPress hosting: what it is and who it’s for' },
     desc: { en: 'What managed WordPress hosting includes, how it compares to shared hosting and a self-managed VPS, and its pros and cons.' } },
   { slug: 'best-hosting-for-small-business', cat: 'hosting', cluster: 'hosting', locales: L,
-    title: { en: 'Web hosting for a small business: what to look for' },
+    title: { en: 'Web hosting for a small business: what to look for', fr: 'Hébergement web pour une petite entreprise : les critères essentiels', de: 'Webhosting für kleine Unternehmen: die wichtigsten Kriterien' },
     desc: { en: 'The criteria that matter for a small business - uptime, support, email, security, room to grow - and how to judge any host.' } },
   { slug: 'best-cheap-vps', cat: 'hosting', cluster: 'hosting', locales: L,
     title: { en: 'Cheap VPS hosting: how to get value without cutting corners' },
