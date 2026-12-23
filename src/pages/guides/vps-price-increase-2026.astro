@@ -1,0 +1,62 @@
+---
+import Article from '../../layouts/Article.astro';
+---
+<Article
+  lang="en"
+  slug="vps-price-increase-2026"
+  title="VPS price increases in 2026: what a small server costs now and how not to overpay"
+  description="Hetzner raised cloud prices twice in 2026, OVHcloud once, and Contabo moved Cloud VPS 4 from €4.40 to €5.76 on 9 December. What 4 GB and 8 GB servers cost now, with the date each price was read."
+  cat="hosting"
+  updated="2026-12-23"
+  hero="/img/vps-price-hikes-2026-hero.jpg"
+  heroAlt="Two server cabinets with mesh doors in a dark room, orange and teal network cables looping in front of rows of small green status lights"
+  cluster="hosting"
+  commerce={{ type: 'product', key: 'contabo' }}
+  faq={[
+    { q: 'Did Hetzner raise VPS prices in 2026?', a: "Yes, twice, according to its own notices: from 1 April 2026 for new orders and existing products, and from 15 June 2026 for new orders and rescales. The CX33 (4 vCPU, 8 GB) went from €6.49 to €8.49 excluding the €0.50 IPv4." },
+    { q: 'How much did Contabo raise Cloud VPS 4?', a: "On our readings it was €4.40 a month for the first 24 months (list €5.50) on 18 November and 8 December 2026, and €5.76 (list €6.40) on 9 December: +31 % on the promo price and +16 % on the list price." },
+    { q: 'Do I pay the new price on a server I already have?', a: "At Hetzner the new prices apply to new orders and to servers that are rescaled, so an untouched older server keeps its price. At OVHcloud the new prices apply when the current contract ends." },
+    { q: 'Do I even need a VPS for a small site?', a: "Not if it is static or only serves pages. A VPS makes sense when you need a long-running process, a database you control, background jobs or full root access." },
+  ]}
+>
+  <p>If you pay for a server, <strong>2026 was the year the bill went up</strong>. Hetzner adjusted cloud prices on 1 April and 15 June, OVHcloud raised VPS prices from 1 April, and Contabo moved its Cloud VPS 4 from €4.40 to €5.76 a month on 9 December. Here is what small servers cost now, which hosts you can still compare fairly, and when the cheapest move is not to rent a server at all.</p>
+
+  <h2>What a small server costs now</h2>
+  <p>Monthly prices excl. VAT, as shown on each provider's page on the date given. Promo prices usually require a long commitment, so read the renewal price before paying.</p>
+  <table>
+    <thead><tr><th>Size</th><th>Plan</th><th>Per month</th><th>Read on</th></tr></thead>
+    <tbody>
+      <tr><td>2 vCPU / 4 GB</td><td>OVH VPS-1</td><td>from €3.81 (commitment)</td><td>21 Nov 2026</td></tr>
+      <tr><td>2 vCPU / 4 GB</td><td>Hetzner CX23</td><td>€5.99 incl. IPv4, marked not available</td><td>18 Nov 2026</td></tr>
+      <tr><td>2 vCPU / 4 GB</td><td>Vultr vc2-2c-4gb</td><td>$20</td><td>18 Nov 2026</td></tr>
+      <tr><td>4 vCPU / 8 GB</td><td><strong>Contabo Cloud VPS 4</strong></td><td>€5.76 for 24 months, list €6.40</td><td>9 Dec 2026</td></tr>
+      <tr><td>4 vCPU / 8 GB</td><td>OVH VPS-2</td><td>from €7.21 (commitment)</td><td>21 Nov 2026</td></tr>
+      <tr><td>4 vCPU / 8 GB</td><td>Hetzner CX33</td><td>€8.99 incl. IPv4, marked not available</td><td>18 Nov 2026</td></tr>
+    </tbody>
+  </table>
+  <p>Contabo has no 4 GB plan in its Cloud VPS line: its entry plan is the 8 GB one. If 4 GB is all you need, OVH VPS-1 is the lowest price in this table. If you need 8 GB, Contabo is the lowest, even after its rise.</p>
+
+  <figure>
+    <img src="/img/vps-price-hikes-2026-inbody.jpg" alt="A laptop screen in a dark room showing HTML and JavaScript source code in an editor with coloured syntax highlighting" width="1200" height="800" loading="lazy" />
+    <figcaption>Many small sites are just files like these. If yours is, a server may be more than you need.</figcaption>
+  </figure>
+
+  <h2>Do you need a VPS at all?</h2>
+  <p>The price rises matter only if you need a server. A quick test:</p>
+  <ul>
+    <li><strong>Static site (HTML, an Astro or Hugo build):</strong> you do not need a VPS. Static hosting serves the built files; see our <a href="/guides/static-website-hosting">static website hosting guide</a>.</li>
+    <li><strong>Node or Python app with a database:</strong> a VPS is the usual answer, starting at 2 to 4 GB of RAM.</li>
+    <li><strong>Several projects, Docker, CI jobs or a VPN:</strong> 8 GB gives room to breathe, which is where the per-GB price matters most.</li>
+  </ul>
+  <p>For sizing, <a href="/guides/how-much-does-a-vps-cost">how much does a VPS cost</a> covers what each tier buys, and <a href="/guides/best-cheap-vps">how to choose a cheap VPS</a> covers the traps in low-priced plans.</p>
+
+  <h2>How not to pay the rise twice</h2>
+  <ol>
+    <li><strong>Do not rescale an old Hetzner server just to add RAM.</strong> Per Hetzner's notice, rescales move to the new price list.</li>
+    <li><strong>Compare the total over the term, not the first month.</strong> A promo price multiplied by the commitment is the honest figure.</li>
+    <li><strong>Pick the smallest size with headroom.</strong> A server that swaps costs more in your time than the next size up costs in money.</li>
+  </ol>
+
+  <h2>Where the lowest price per GB sits today</h2>
+  <p>On our 9 December reading, <strong>Contabo Cloud VPS 4 at €5.76 for the first 24 months</strong> works out at €0.72 per GB of RAM, against about €0.90 for OVH VPS-2 and €1.12 for Hetzner CX33. We could not confirm from Contabo's own pages whether the displayed amount includes VAT, so check the selector at checkout. Prices vary by region and change without notice.</p>
+</Article>
