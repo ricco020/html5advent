@@ -114,12 +114,12 @@ app.listen(port, () => {
   <table>
     <thead><tr><th>Always-on Node app</th><th>Railway Hobby (usage)</th><th>Contabo Cloud VPS 4 (flat)</th></tr></thead>
     <tbody>
-      <tr><td>512 MB RAM, 0.25 vCPU average</td><td>about $10/month</td><td>4.40 EUR/month</td></tr>
-      <tr><td>1 GB RAM, 0.5 vCPU average</td><td>about $20/month</td><td>4.40 EUR/month</td></tr>
-      <tr><td>2 GB RAM, 1 vCPU average (API + worker)</td><td>about $40/month</td><td>4.40 to 6.00 EUR/month</td></tr>
+      <tr><td>512 MB RAM, 0.25 vCPU average</td><td>about $10/month</td><td>5.76 EUR/month</td></tr>
+      <tr><td>1 GB RAM, 0.5 vCPU average</td><td>about $20/month</td><td>5.76 EUR/month</td></tr>
+      <tr><td>2 GB RAM, 1 vCPU average (API + worker)</td><td>about $40/month</td><td>5.76 to 7.06 EUR/month</td></tr>
     </tbody>
   </table>
-  <p>Contabo prices are the 24-month list prices ex. VAT read on 17 November 2026 (see the <a href="/guides/contabo-review">Contabo review</a>). The Railway column is usage only, the $5 subscription is already counted because it is credited against usage. Your real figure depends on how much memory your process holds: check <code>process.memoryUsage().rss</code> under normal load, or estimate it with the <a href="/tools/vps-size-calculator">VPS size calculator</a>.</p>
+  <p>Contabo prices are the 24-month list prices ex. VAT read on 23 December 2026 (see the <a href="/guides/contabo-review">Contabo review</a>). The Railway column is usage only, the $5 subscription is already counted because it is credited against usage. Your real figure depends on how much memory your process holds: check <code>process.memoryUsage().rss</code> under normal load, or estimate it with the <a href="/tools/vps-size-calculator">VPS size calculator</a>.</p>
   <p>What the PaaS money buys: builds on <code>git push</code>, restarts, TLS and scaling with no server to maintain. What the VPS saving costs you: an hour of setup (Node LTS, PM2, Nginx, Certbot, as above) and the OS updates and backups afterwards. Rule of thumb: below about 0.25 GB of steady RAM, or for a prototype, the PaaS is cheaper in time; once the app holds 1 GB or more around the clock, a VPS costs a fraction of the metered bill.</p>
 
   <h2>Which option fits?</h2>

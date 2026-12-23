@@ -11,6 +11,7 @@ const { slug } = Astro.params;
 const offer = OFFERS[slug];
 if (!offer) return Astro.redirect('/404');
 const target = offer.url;
+const byLang = offer.byLang || {};
 ---
 <!doctype html>
 <html lang="en">
@@ -20,7 +21,7 @@ const target = offer.url;
     <noscript><meta http-equiv="refresh" content={`0; url=${target}`} /></noscript>
     <link rel="canonical" href={target} />
     <title>Redirecting…</title>
-    <script is:inline define:vars={{ target }}>
+    <script is:inline define:vars={{ target, byLang }}>
       // CJ sid = <page>-<placement>-<lang> so each sale is tied to the page that sent it.
       var u = target;
       try {
@@ -29,14 +30,17 @@ const target = offer.url;
         var src = clean(q.get('src')), pos = clean(q.get('pos'));
         var ref = document.referrer ? new URL(document.referrer) : null;
         var seg = ref && ref.host === window.location.host ? ref.pathname.split('/').filter(Boolean)[0] : '';
-        var lang = /^(fr|es|de|it|pt)$/.test(seg || '') ? seg : 'en';
+        // l = langue de la page source, passee par le lien (le referent est perdu au rechargement de /__goh.js).
+        var ql = clean(q.get('l')) || seg || '';
+        var lang = /^(fr|es|de|it|pt)$/.test(ql) ? ql : 'en';
+        if (byLang[lang]) u = byLang[lang];
         if (!src && ref && ref.host === window.location.host) src = clean(ref.pathname.split('/').filter(Boolean).pop() || 'home');
         if (/(tkqlhce|anrdoezrs|jdoqocy|dpbolvw|kqzyfj)\.com\/click-/.test(u) && src) {
           u += (u.indexOf('?') < 0 ? '?' : '&') + 'sid=' + encodeURIComponent([src, pos || 'link', lang].join('-'));
         }
         // Awin clickref = <page>-<placement> so each Awin sale is tied to its page.
         if (/awin1\.com\/cread\.php/.test(u) && !/[?&]clickref=/.test(u)) {
-          u += '&clickref=' + encodeURIComponent([src || 'direct', pos || 'link'].join('-'));
+          u += '&clickref=' + encodeURIComponent([src || 'direct', pos || 'link', lang].join('-'));
         }
       } catch (e) {}
       window.location.replace(u);

@@ -8,11 +8,18 @@ export const OFFERS = {
     url: (Date.now() >= Date.parse('2026-11-25T00:00:00+01:00') && Date.now() < Date.parse('2026-12-03T00:00:00+01:00'))
       ? 'https://www.tkqlhce.com/click-101853517-17389597'
       : 'https://www.tkqlhce.com/click-101853517-12454592', // Contabo VPS textlink EN (verified)
+    // 23/12 : liens CJ par langue du meme programme (17058456 -> contabo.com/de/vps, 17248464 -> contabo.com/es/vps, 200 verifies audit 2312).
+    byLang: { de: 'https://www.tkqlhce.com/click-101853517-17058456', es: 'https://www.tkqlhce.com/click-101853517-17248464' },
     label: 'Contabo',
     epc: 46,
   },
   infomaniak: {
     url: 'https://www.awin1.com/cread.php?awinmid=19231&awinaffid=979469',
+    byLang: {
+      en: 'https://www.awin1.com/cread.php?awinmid=19231&awinaffid=979469&ued=https%3A%2F%2Fwww.infomaniak.com%2Fen%2Fhosting%2Fweb-hosting',
+      fr: 'https://www.awin1.com/cread.php?awinmid=19231&awinaffid=979469&ued=https%3A%2F%2Fwww.infomaniak.com%2Ffr%2Fhebergement%2Fhebergement-web',
+      es: 'https://www.awin1.com/cread.php?awinmid=19231&awinaffid=979469&ued=https%3A%2F%2Fwww.infomaniak.com%2Fes%2Falojamiento%2Falojamiento-web',
+    },
     label: 'Infomaniak',
     epc: 0.06,
   },

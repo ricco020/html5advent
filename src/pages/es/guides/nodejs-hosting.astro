@@ -114,12 +114,12 @@ app.listen(port, () => {
   <table>
     <thead><tr><th>App Node siempre encendida</th><th>Railway Hobby (uso)</th><th>Contabo Cloud VPS 4 (fijo)</th></tr></thead>
     <tbody>
-      <tr><td>512 MB de RAM, 0,25 vCPU de media</td><td>unos 10 $/mes</td><td>4,40 EUR/mes</td></tr>
-      <tr><td>1 GB de RAM, 0,5 vCPU de media</td><td>unos 20 $/mes</td><td>4,40 EUR/mes</td></tr>
-      <tr><td>2 GB de RAM, 1 vCPU de media (API + worker)</td><td>unos 40 $/mes</td><td>de 4,40 a 6,00 EUR/mes</td></tr>
+      <tr><td>512 MB de RAM, 0,25 vCPU de media</td><td>unos 10 $/mes</td><td>5,76 EUR/mes</td></tr>
+      <tr><td>1 GB de RAM, 0,5 vCPU de media</td><td>unos 20 $/mes</td><td>5,76 EUR/mes</td></tr>
+      <tr><td>2 GB de RAM, 1 vCPU de media (API + worker)</td><td>unos 40 $/mes</td><td>de 5,76 a 7,06 EUR/mes</td></tr>
     </tbody>
   </table>
-  <p>Los precios de Contabo son los de lista a 24 meses sin IVA, leídos el 17 de noviembre de 2026 (ver el <a href="/es/guides/contabo-review">análisis de Contabo</a>). La columna de Railway es solo el uso: la suscripción de 5 $ ya está incluida porque se descuenta del uso. Tu cifra real depende de la memoria que retiene tu proceso: mira <code>process.memoryUsage().rss</code> con carga normal, o estímala con la <a href="/es/tools/vps-size-calculator">calculadora de tamaño de VPS</a>.</p>
+  <p>Los precios de Contabo son los de lista a 24 meses sin IVA, leídos el 23 de diciembre de 2026 (ver el <a href="/es/guides/contabo-review">análisis de Contabo</a>). La columna de Railway es solo el uso: la suscripción de 5 $ ya está incluida porque se descuenta del uso. Tu cifra real depende de la memoria que retiene tu proceso: mira <code>process.memoryUsage().rss</code> con carga normal, o estímala con la <a href="/es/tools/vps-size-calculator">calculadora de tamaño de VPS</a>.</p>
   <p>Lo que paga la PaaS: builds con <code>git push</code>, reinicios, TLS y escalado sin servidor que mantener. Lo que cuesta el ahorro del VPS: una hora de instalación (Node LTS, PM2, Nginx, Certbot, como arriba) y luego las actualizaciones del sistema y las copias. Regla práctica: por debajo de unos 0,25 GB de RAM constante, o para un prototipo, la PaaS sale más barata en tiempo. Cuando la app retiene 1 GB o más todo el día, un VPS cuesta una fracción de la factura por uso.</p>
 
   <h2>¿Qué opción encaja?</h2>

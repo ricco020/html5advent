@@ -33,10 +33,10 @@ import Article from '../../../layouts/Article.astro';
     <thead><tr><th>Tu web</th><th>Visitas / mes</th><th>Lo que necesita</th><th>Plan más pequeño que cabe</th></tr></thead>
     <tbody>
       <tr><td>Web estática (HTML, Astro, Hugo)</td><td>10.000</td><td>1 vCPU, 1 GB RAM, 20 GB</td><td>cualquier VPS de entrada, unos 4 €</td></tr>
-      <tr><td>WordPress con caché de página</td><td>10.000 a 50.000</td><td>2 vCPU, 3 GB RAM, 30 GB</td><td>Contabo Cloud VPS 4, 4,40 €</td></tr>
-      <tr><td>Tienda WooCommerce con caché</td><td>10.000</td><td>2 vCPU, 3,5 GB RAM, 40 GB</td><td>Contabo Cloud VPS 4, 4,40 €</td></tr>
-      <tr><td>Tienda WooCommerce, tráfico en picos + tareas cron</td><td>50.000</td><td>2 vCPU, 4,5 GB RAM, 55 GB</td><td>Contabo Cloud VPS 4, 4,40 €</td></tr>
-      <tr><td>Tienda WooCommerce + copia de staging</td><td>200.000</td><td>2 vCPU, 6 GB RAM, 80 GB</td><td>Contabo Cloud VPS 4, 4,40 €</td></tr>
+      <tr><td>WordPress con caché de página</td><td>10.000 a 50.000</td><td>2 vCPU, 3 GB RAM, 30 GB</td><td>Contabo Cloud VPS 4, 5,76 €</td></tr>
+      <tr><td>Tienda WooCommerce con caché</td><td>10.000</td><td>2 vCPU, 3,5 GB RAM, 40 GB</td><td>Contabo Cloud VPS 4, 5,76 €</td></tr>
+      <tr><td>Tienda WooCommerce, tráfico en picos + tareas cron</td><td>50.000</td><td>2 vCPU, 4,5 GB RAM, 55 GB</td><td>Contabo Cloud VPS 4, 5,76 €</td></tr>
+      <tr><td>Tienda WooCommerce + copia de staging</td><td>200.000</td><td>2 vCPU, 6 GB RAM, 80 GB</td><td>Contabo Cloud VPS 4, 5,76 €</td></tr>
     </tbody>
   </table>
   <p>Lectura honesta: una tienda online pequeña o mediana cabe en <strong>4 a 6 GB de RAM</strong>, y lo que la empuja hacia arriba son los servicios añadidos (staging, colas, un servidor de correo, varias tiendas en el mismo VPS), no las visitas. Cuenta además el dominio (unos 10 a 15 € al año) y las copias de seguridad si el proveedor las cobra aparte. Si en la tienda corren plugins pesados o un catálogo grande, introduce tus datos en la <a href="/es/tools/vps-size-calculator?stack=woocommerce">calculadora con el perfil WooCommerce</a> y suma margen: el modelo usa reglas prácticas, no mediciones de tu sitio.</p>
@@ -75,14 +75,14 @@ import Article from '../../../layouts/Article.astro';
   </ul>
 
   <h2>Precios de ejemplo reales (con fecha)</h2>
-  <p>Para hacer concretos estos rangos, aquí van precios públicos reales de <strong>Contabo</strong>, un proveedor alemán conocido por sus recursos generosos a bajo coste. Son planes Cloud VPS con compromiso de 24 meses (primeros 24 meses), sin IVA, leídos el <strong>17 de noviembre de 2026</strong> - comprueba siempre la página actual del proveedor, porque los precios cambian:</p>
+  <p>Para hacer concretos estos rangos, aquí van precios públicos reales de <strong>Contabo</strong>, un proveedor alemán conocido por sus recursos generosos a bajo coste. Son planes Cloud VPS con compromiso de 24 meses (primeros 24 meses), sin IVA, leídos el <strong>23 de diciembre de 2026</strong> - comprueba siempre la página actual del proveedor, porque los precios cambian:</p>
   <table>
     <thead><tr><th>Plan</th><th>Recursos</th><th>Precio / mes</th></tr></thead>
     <tbody>
-      <tr><td>Cloud VPS 4</td><td>4 vCPU, 8 GB RAM, 100 GB SSD, tráfico ilimitado (uso justo)</td><td>4,40 €</td></tr>
-      <tr><td>Cloud VPS 6</td><td>Más vCPU/RAM que el VPS 4</td><td>6,00 €</td></tr>
-      <tr><td>Cloud VPS 8</td><td>Nivel superior</td><td>11,20 €</td></tr>
-      <tr><td>Cloud VPS 12</td><td>Nivel Cloud VPS más alto</td><td>20,00 €</td></tr>
+      <tr><td>Cloud VPS 4</td><td>4 vCPU, 8 GB RAM, 100 GB SSD, tráfico ilimitado (uso justo)</td><td>5,76 €</td></tr>
+      <tr><td>Cloud VPS 6</td><td>Más vCPU/RAM que el VPS 4</td><td>7,06 €</td></tr>
+      <tr><td>Cloud VPS 8</td><td>Nivel superior</td><td>12,70 €</td></tr>
+      <tr><td>Cloud VPS 12</td><td>Nivel Cloud VPS más alto</td><td>21,60 €</td></tr>
     </tbody>
   </table>
   <p>Son planes no gestionados - el precio bajo refleja que gestionas el servidor tú mismo. Ilustran la parte baja del mercado; los proveedores orientados a EE. UU. o totalmente gestionados se sitúan más arriba para especificaciones comparables.</p>
