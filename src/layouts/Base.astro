@@ -44,12 +44,19 @@ const year = 2026;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     {GA4_MEASUREMENT_ID && (
       <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}></script>
         <script is:inline define:vars={{ id: GA4_MEASUREMENT_ID }}>
+          // GA4 charge SEULEMENT apres le clic Accepter (cookie h5_consent), aucune requete Google avant.
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', id);
+          window.loadAnalytics = function(){
+            if (window.__ga_loaded) return; window.__ga_loaded = true;
+            var s = document.createElement('script'); s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+            document.head.appendChild(s);
+            gtag('js', new Date());
+            gtag('config', id, { anonymize_ip: true });
+          };
+          if (localStorage.getItem('h5-consent') === 'yes') window.loadAnalytics();
 
           // Mesure des clics affilies, ajoutee le 2026-08-10. Ce site fait 72
           // sessions sur 30 jours et sert des encarts /go/, mais GA4 n en recevait
@@ -60,7 +67,7 @@ const year = 2026;
           // secure-os, pour que les quatre soient comparables dans GA4.
           document.addEventListener('click', function (e) {
             var link = e.target && e.target.closest ? e.target.closest('a[href*="/go/"]') : null;
-            if (!link) return;
+            if (!link || !window.__ga_loaded) return;
             var slug = (link.getAttribute('href') || '').split('/go/')[1] || '';
             slug = slug.split(/[?#]/)[0].replace(/\/$/, '');
             if (!slug) return;
@@ -92,7 +99,6 @@ const year = 2026;
         <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a>
         <a href={localePath(lang, 'guides')}>{t(lang, 'guides')}</a>
         <a href={localePath(lang, 'tools')}>Tools</a>
-        <a href={`https://wg.vpnsmith.com/?ref=h5-nav-${lang}&utm_source=html5advent&utm_medium=nav`}>WG Manager</a>
       </nav>
       <div class="langs" aria-label="Language">
         {LOCALES.map((l) => (
@@ -105,8 +111,44 @@ const year = 2026;
 
     <footer class="site-foot">
       <p class="disclosure">{t(lang, 'disclosure')}</p>
-      <p class="meta">© {year} HTML5 Advent · <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href={`https://wg.vpnsmith.com/?ref=h5-footer-${lang}&utm_source=html5advent&utm_medium=footer`}>WG Manager</a></p>
+      <p class="meta">© {year} HTML5 Advent · <a href={localePath(lang, 'advent')}>{t(lang, 'advent')}</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="#cookies" id="ck-open">Cookies</a></p>
     </footer>
+    <div class="cookiebar" id="cookiebar" role="dialog" aria-label="Cookies" hidden>
+      <p id="ck-text"></p>
+      <div class="ck-btns">
+        <button type="button" id="ck-decline"></button>
+        <button type="button" id="ck-accept"></button>
+      </div>
+    </div>
+    <style is:global>
+      .cookiebar{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:720px;margin:0 auto;background:#fff;color:#111;border:2px solid #111;padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+      .cookiebar[hidden]{display:none}
+      .cookiebar p{margin:0;flex:1;min-width:220px}
+      .cookiebar a{color:inherit;text-decoration:underline}
+      .ck-btns{display:flex;gap:8px}
+      .cookiebar button{font:inherit;font-weight:600;padding:8px 16px;border:2px solid #111;background:#fff;color:#111;cursor:pointer}
+    </style>
+    <script is:inline define:vars={{ ckLang: lang }}>
+      (function(){
+        var T={
+          en:['We use Google Analytics (cookies, anonymised IP) only if you accept.','Accept','Decline','Details'],
+          fr:['Nous utilisons Google Analytics (cookies, IP anonymisée) uniquement si vous acceptez.','Accepter','Refuser','Détails'],
+          es:['Usamos Google Analytics (cookies, IP anonimizada) solo si lo aceptas.','Aceptar','Rechazar','Detalles'],
+          de:['Wir verwenden Google Analytics (Cookies, anonymisierte IP) nur, wenn Sie zustimmen.','Akzeptieren','Ablehnen','Details'],
+          it:['Usiamo Google Analytics (cookie, IP anonimizzato) solo se lo accetti.','Accetta','Rifiuta','Dettagli'],
+          pt:['Utilizamos o Google Analytics (cookies, IP anonimizado) apenas se o aceitar.','Aceitar','Recusar','Detalhes']
+        };
+        var L=T[ckLang]||T.en, bar=document.getElementById('cookiebar');
+        document.getElementById('ck-text').innerHTML=L[0]+' <a href="/privacy#cookies">'+L[3]+'</a>.';
+        document.getElementById('ck-accept').textContent=L[1];
+        document.getElementById('ck-decline').textContent=L[2];
+        if(!localStorage.getItem('h5-consent')) bar.hidden=false;
+        document.getElementById('ck-accept').addEventListener('click',function(){localStorage.setItem('h5-consent','yes');bar.hidden=true;if(window.loadAnalytics)window.loadAnalytics();});
+        document.getElementById('ck-decline').addEventListener('click',function(){localStorage.setItem('h5-consent','no');bar.hidden=true;});
+        var op=document.getElementById('ck-open');
+        if(op)op.addEventListener('click',function(e){e.preventDefault();bar.hidden=false;});
+      })();
+    </script>
 
     <script is:inline>
       (function () {
