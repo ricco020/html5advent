@@ -64,6 +64,26 @@ req.onsuccess = () => console.log(req.result);`}</code></pre>
   <p>IndexedDB accepts anything the structured clone algorithm handles: objects, arrays, <code>Date</code>, <code>Blob</code>, <code>File</code>, <code>ArrayBuffer</code>. Functions and DOM nodes are not clonable and will throw. No <code>JSON.stringify</code> round trip is needed, which also means numbers stay numbers and dates stay dates.</p>
   <p>The quota is a share of available disk rather than a fixed 5&nbsp;MB, so it is the right home for cached API responses, offline documents or media. That storage is <em>best-effort</em> by default and can be evicted under disk pressure; call <code>navigator.storage.persist()</code> if the data must survive that, and check <code>navigator.storage.estimate()</code> to see what you are using.</p>
 
+  <h3>IndexedDB storage limit, browser by browser</h3>
+  <p>These are the per-origin ceilings documented by MDN in <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria" rel="noopener">Storage quotas and eviction criteria</a>. They apply to IndexedDB together with Cache Storage and the other site storage of the same origin, not to IndexedDB alone.</p>
+  <table>
+    <thead><tr><th>Browser</th><th>Per-origin limit</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome, Edge (Chromium)</td><td>Up to 60% of total disk size, with the whole browser capped at about 80%</td></tr>
+      <tr><td>Firefox, best-effort</td><td>The smaller of 10% of total disk size or 10&nbsp;GiB per eTLD+1 group</td></tr>
+      <tr><td>Firefox, after <code>persist()</code> is granted</td><td>Up to 50% of total disk size, capped at 8&nbsp;TiB</td></tr>
+      <tr><td>Safari 17+ (browser app)</td><td>About 60% of total disk size, all origins together about 80%</td></tr>
+      <tr><td>Apps embedding a WebView</td><td>About 15% of total disk size, all origins together about 20%</td></tr>
+    </tbody>
+  </table>
+  <p>Never hard-code these numbers: read <code>navigator.storage.estimate()</code> at runtime and treat a <code>QuotaExceededError</code> on a write as a normal case to handle.</p>
+
+  <h3>Web SQL vs IndexedDB</h3>
+  <p>There is no real choice left. Firefox never shipped Web SQL, Safari removed it in Safari 13 (2019), and Chrome disabled it by default in Chrome 119, with the last opt-out removed in Chrome 124 (<a href="https://developer.chrome.com/blog/deprecating-web-sql" rel="noopener">Chrome deprecation notes</a>). If you need SQL in the browser today, the supported route is SQLite compiled to WebAssembly writing to the Origin Private File System, or plain IndexedDB with indexes.</p>
+
+  <h3>What "delete indexed databases" means</h3>
+  <p>When a browser or a developer tool offers to delete indexed databases, it removes the IndexedDB data of that site: everything the site saved locally through this API, such as offline documents, cached messages or a draft queue. Your account on the server is not touched, but data that was never synced is gone. In Chrome DevTools (Application, Storage) and in Safari's Web Inspector you can clear IndexedDB alone, while "Delete browsing data" in Chrome settings or "Manage Website Data" in Safari removes it together with cookies, localStorage and caches.</p>
+
   <h2>IndexedDB or localStorage?</h2>
   <table>
     <thead><tr><th> </th><th>localStorage</th><th>IndexedDB</th></tr></thead>

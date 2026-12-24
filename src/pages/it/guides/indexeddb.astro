@@ -64,6 +64,26 @@ req.onsuccess = () => console.log(req.result);`}</code></pre>
   <p>IndexedDB accetta tutto ciò che l'algoritmo di clonazione strutturata gestisce: oggetti, array, <code>Date</code>, <code>Blob</code>, <code>File</code>, <code>ArrayBuffer</code>. Funzioni e nodi del DOM non sono clonabili e sollevano un errore. Non serve alcun passaggio da <code>JSON.stringify</code>, il che significa anche che i numeri restano numeri e le date restano date.</p>
   <p>La quota è una quota del disco disponibile e non un tetto fisso di 5&nbsp;MB, quindi è il posto giusto per risposte API in cache, documenti offline o file multimediali. Quell'archiviazione è <em>best effort</em> per impostazione predefinita e può essere sfrattata sotto pressione di spazio; chiama <code>navigator.storage.persist()</code> se i dati devono sopravvivere, e <code>navigator.storage.estimate()</code> per vedere quanto stai usando.</p>
 
+  <h3>Limite di spazio di IndexedDB, browser per browser</h3>
+  <p>Questi sono i tetti per origine documentati da MDN in <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria" rel="noopener">Storage quotas and eviction criteria</a>. Valgono per IndexedDB insieme a Cache Storage e al resto dello spazio della stessa origine, non per IndexedDB da solo.</p>
+  <table>
+    <thead><tr><th>Browser</th><th>Limite per origine</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome, Edge (Chromium)</td><td>Fino al 60 % della dimensione totale del disco, con l'intero browser limitato a circa l'80 %</td></tr>
+      <tr><td>Firefox, modalità best-effort</td><td>Il minore tra il 10 % del disco e 10&nbsp;GiB per gruppo eTLD+1</td></tr>
+      <tr><td>Firefox, dopo la concessione di <code>persist()</code></td><td>Fino al 50 % del disco, con un massimo di 8&nbsp;TiB</td></tr>
+      <tr><td>Safari 17+ (app browser)</td><td>Circa il 60 % del disco, tutte le origini insieme circa l'80 %</td></tr>
+      <tr><td>App che integrano una WebView</td><td>Circa il 15 % del disco, tutte le origini insieme circa il 20 %</td></tr>
+    </tbody>
+  </table>
+  <p>Non scrivere mai questi numeri nel codice: leggi <code>navigator.storage.estimate()</code> in esecuzione e tratta un <code>QuotaExceededError</code> in scrittura come un caso normale.</p>
+
+  <h3>Web SQL o IndexedDB?</h3>
+  <p>Non c'è più una vera scelta. Firefox non ha mai incluso Web SQL, Safari l'ha rimosso con Safari 13 (2019) e Chrome l'ha disattivato di default in Chrome 119, con l'ultima via di riattivazione eliminata in Chrome 124 (<a href="https://developer.chrome.com/blog/deprecating-web-sql" rel="noopener">note di Chrome sulla dismissione</a>). Se oggi ti serve SQL nel browser, la strada supportata è SQLite compilato in WebAssembly che scrive nell'Origin Private File System, oppure IndexedDB con i suoi indici.</p>
+
+  <h3>Cosa significa «elimina database indicizzati»?</h3>
+  <p>Quando un browser o uno strumento per sviluppatori propone di eliminare i database indicizzati, cancella i dati IndexedDB del sito: tutto ciò che il sito ha salvato in locale con questa API, come documenti offline, messaggi in cache o una coda di bozze. Il tuo account sul server non viene toccato, ma ciò che non era mai stato sincronizzato va perso. Nei DevTools di Chrome (Application, Storage) e nell'inspector web di Safari puoi svuotare solo IndexedDB, mentre «Cancella dati di navigazione» in Chrome o «Gestisci dati siti web» in Safari lo elimina insieme a cookie, localStorage e cache.</p>
+
   <h2>IndexedDB o localStorage?</h2>
   <table>
     <thead><tr><th> </th><th>localStorage</th><th>IndexedDB</th></tr></thead>
