@@ -76,6 +76,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [L]`}</code></pre>
   <p>Beachten Sie, dass <code>.htaccess</code> ein Apache-Feature ist. Unter Nginx liegen die entsprechenden Regeln in der Server-Konfiguration, die Sie auf Shared Hosting möglicherweise nicht kontrollieren - ein weiterer Grund, zu wissen, welchen Webserver Ihr Host betreibt.</p>
+  <p>Ein Framework wie Laravel braucht beim Deployment mehr als ein Web-Root: Composer per SSH, ein Document Root auf <code>public/</code>, einen Queue-Worker und einen Cronjob für den Scheduler. Die <a href="/de/guides/best-hosting-for-laravel">Anleitung zu Laravel-Hosting und Deployment</a> zeigt jeden dieser Schritte auf einem VPS, mit der passenden Nginx- und Supervisor-Konfiguration.</p>
 
   <h2>Performance: OPcache</h2>
   <p>Der mit Abstand größte PHP-Performance-Gewinn ist <strong>OPcache</strong>, das kompilierten Bytecode zwischenspeichert, sodass PHP Ihre Skripte nicht bei jeder Anfrage neu parsen und neu kompilieren muss. Die meisten modernen Hosts aktivieren es standardmäßig; es lohnt sich, das zu bestätigen. Typische Einstellungen in <code>php.ini</code>:</p>

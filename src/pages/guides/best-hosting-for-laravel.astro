@@ -6,7 +6,7 @@ import Article from '../../layouts/Article.astro';
   slug="best-hosting-for-laravel"
   title="Laravel hosting and deployment in 2026: server requirements, VPS, Forge, Cloud"
   description="Laravel server requirements and deployment: PHP 8.3+ and extensions, Nginx root on public/, storage permissions, a Supervisor queue worker and the scheduler cron, then the four hosting options with real prices (shared, Laravel Cloud, Forge on a VPS, plain VPS)."
-  updated="2026-11-23"
+  updated="2026-12-24"
   cat="hosting"
   hero="/img/best-hosting-for-laravel-hero.jpg"
   heroAlt="A developer wearing headphones working at a desk in front of a monitor full of code, with code projected on the wall behind"
@@ -15,7 +15,7 @@ import Article from '../../layouts/Article.astro';
   commerce={{ type: 'product', key: 'contabo' }}
   faq={[
     { q: 'Can I host Laravel on shared hosting?', a: 'Sometimes, for a small app without queues: you need SSH, Composer, a supported PHP and the ability to point the document root at public/. Most shared plans fail on at least one of those, and none let you run a queue worker under Supervisor. A VPS or a managed platform avoids the fight.' },
-    { q: 'What is the cheapest way to host a Laravel app?', a: 'A small unmanaged VPS that you set up yourself, optionally with Ploi\'s free plan (1 server, 1 site) to automate deploys. On prices checked on 2026-10-18 that is about 5.76 EUR a month for a 4 vCPU / 8 GB Contabo Cloud VPS 4, versus 5 USD a month plus usage on Laravel Cloud Starter.' },
+    { q: 'What is the cheapest way to host a Laravel app?', a: 'A small unmanaged VPS that you set up yourself, optionally with Ploi\'s free plan (1 server, 1 site) to automate deploys. On prices checked on 23 December 2026 (Contabo) and 18 October 2026 (Laravel Cloud) that is about 5.76 EUR a month for a 4 vCPU / 8 GB Contabo Cloud VPS 4, versus 5 USD a month plus usage on Laravel Cloud Starter.' },
     { q: 'Which PHP version does Laravel need?', a: 'Laravel 13 supports PHP 8.3 to 8.5, Laravel 12 supports PHP 8.2 to 8.5 (Laravel support table, checked 2026-10-18). Laravel 12 receives security fixes only until 24 February 2027, so new projects should start on Laravel 13 with PHP 8.3 or newer.' },
     { q: 'How much RAM does a Laravel server need?', a: 'A single app with MySQL, Redis and two queue workers runs comfortably in 2 to 4 GB. Memory, not CPU, is what runs out first: count PHP-FPM workers, the database buffer pool and Redis before choosing a plan.' },
     { q: 'Do I need Laravel Forge?', a: 'No. Forge (from 12 USD a month) automates server provisioning, deploys, SSL and workers, which saves time if you manage several servers. Everything it does can be done by hand with the commands in this guide.' },
@@ -182,11 +182,11 @@ sudo systemctl reload php8.3-fpm   # match your PHP version`}</code></pre>
   <h2>Sizing the VPS</h2>
   <p>Memory runs out first on a Laravel server. A rough budget for one app: about 0.5 GB for the OS, 30 to 60 MB per PHP-FPM worker, a few hundred MB for MySQL or PostgreSQL on a small dataset, 50 to 100 MB for Redis, and the same per-worker cost for each queue worker. These are rules of thumb; measure your own app with <code>free -m</code> and <code>ps</code> once it runs.</p>
   <table>
-    <thead><tr><th>App profile</th><th>Realistic need</th><th>Example plan (checked 18 Oct 2026)</th></tr></thead>
+    <thead><tr><th>App profile</th><th>Realistic need</th><th>Example plan (Contabo prices read 23 Dec 2026, first 24 months)</th></tr></thead>
     <tbody>
       <tr><td>One app, light traffic, database on the same box</td><td>2 vCPU, 2 to 4 GB RAM, 40 GB disk</td><td>Contabo Cloud VPS 4: 4 vCPU, 8 GB, 100 GB, from 5.76 EUR/mo</td></tr>
-      <tr><td>Queues + Redis + database, or 2 to 4 apps</td><td>4 vCPU, 6 to 8 GB RAM</td><td>Cloud VPS 4 still fits; Cloud VPS 6 (6 vCPU, 12 GB, from 7.50 EUR/mo) for headroom</td></tr>
-      <tr><td>Higher traffic, heavy jobs, staging copy</td><td>6 to 8 vCPU, 12 to 24 GB RAM</td><td>Cloud VPS 8 (8 vCPU, 24 GB, from 14 EUR/mo); move the database out later</td></tr>
+      <tr><td>Queues + Redis + database, or 2 to 4 apps</td><td>4 vCPU, 6 to 8 GB RAM</td><td>Cloud VPS 4 still fits; Cloud VPS 6 (6 vCPU, 12 GB, from 7.06 EUR/mo) for headroom</td></tr>
+      <tr><td>Higher traffic, heavy jobs, staging copy</td><td>6 to 8 vCPU, 12 to 24 GB RAM</td><td>Cloud VPS 8 (8 vCPU, 24 GB, from 12.70 EUR/mo); move the database out later</td></tr>
     </tbody>
   </table>
   <p>Want a number for your own traffic? The <a href="/tools/vps-size-calculator?stack=laravel">VPS size calculator</a> opens with the Laravel profile selected and shows every assumption it uses.</p>

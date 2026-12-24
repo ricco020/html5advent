@@ -6,7 +6,7 @@ import Article from '../../../layouts/Article.astro';
   slug="best-hosting-for-laravel"
   title="Hosting para Laravel en 2026: cómo alojar una aplicación Laravel (VPS, Forge, Cloud)"
   description="Cómo alojar una aplicación Laravel: las cuatro opciones comparadas con precios reales (compartido, Laravel Cloud, Forge o Ploi en un VPS, VPS a secas), las versiones de PHP que necesitan Laravel 12 y 13, un recorrido de despliegue completo y un script de redespliegue."
-  updated="2026-10-18"
+  updated="2026-12-24"
   cat="hosting"
   hero="/img/best-hosting-for-laravel-hero.jpg"
   heroAlt="Un desarrollador con auriculares trabajando en un escritorio frente a un monitor lleno de código, con código proyectado en la pared detrás"
@@ -14,7 +14,7 @@ import Article from '../../../layouts/Article.astro';
   commerce={{ type: 'product', key: 'contabo' }}
   faq={[
     { q: '¿Puedo alojar Laravel en un hosting compartido?', a: 'A veces, para una aplicación pequeña sin colas: necesitas SSH, Composer, un PHP soportado y la posibilidad de apuntar la raíz de documentos a public/. La mayoría de los planes compartidos fallan en al menos uno de esos puntos, y ninguno te deja ejecutar un worker de cola bajo Supervisor. Un VPS o una plataforma gestionada te ahorran la pelea.' },
-    { q: '¿Cuál es la forma más barata de alojar una aplicación Laravel?', a: 'Un VPS pequeño no gestionado que configuras tú mismo, opcionalmente con el plan gratuito de Ploi (1 servidor, 1 sitio) para automatizar los despliegues. Con precios consultados el 18 de octubre de 2026, eso son unos 5,76 EUR al mes por un Contabo Cloud VPS 4 de 4 vCPU / 8 GB, frente a 5 USD al mes más consumo en Laravel Cloud Starter.' },
+    { q: '¿Cuál es la forma más barata de alojar una aplicación Laravel?', a: 'Un VPS pequeño no gestionado que configuras tú mismo, opcionalmente con el plan gratuito de Ploi (1 servidor, 1 sitio) para automatizar los despliegues. Con precios consultados el 23 de diciembre de 2026 (Contabo) y el 18 de octubre de 2026 (Laravel Cloud), eso son unos 5,76 EUR al mes por un Contabo Cloud VPS 4 de 4 vCPU / 8 GB, frente a 5 USD al mes más consumo en Laravel Cloud Starter.' },
     { q: '¿Qué versión de PHP necesita Laravel?', a: 'Laravel 13 soporta PHP 8.3 a 8.5, Laravel 12 soporta PHP 8.2 a 8.5 (tabla de soporte de Laravel, consultada el 18 de octubre de 2026). Laravel 12 recibe correcciones de seguridad solo hasta el 24 de febrero de 2027, así que los proyectos nuevos deberían empezar en Laravel 13 con PHP 8.3 o superior.' },
     { q: '¿Cuánta RAM necesita un servidor Laravel?', a: 'Una sola aplicación con MySQL, Redis y dos workers de cola funciona holgadamente con 2 a 4 GB. Lo primero que se agota es la memoria, no la CPU: cuenta los workers de PHP-FPM, el buffer pool de la base de datos y Redis antes de elegir un plan.' },
     { q: '¿Necesito Laravel Forge?', a: 'No. Forge (desde 12 USD al mes) automatiza el aprovisionamiento del servidor, los despliegues, el SSL y los workers, lo que ahorra tiempo si gestionas varios servidores. Todo lo que hace se puede hacer a mano con los comandos de esta guía.' },
@@ -178,11 +178,11 @@ sudo systemctl reload php8.3-fpm   # match your PHP version`}</code></pre>
   <h2>Dimensionar el VPS</h2>
   <p>En un servidor Laravel, lo primero que se agota es la memoria. Un presupuesto aproximado para una aplicación: unos 0,5 GB para el sistema operativo, de 30 a 60 MB por worker de PHP-FPM, unos cientos de MB para MySQL o PostgreSQL con un conjunto de datos pequeño, de 50 a 100 MB para Redis, y el mismo coste por worker para cada worker de cola. Son reglas generales; mide tu propia aplicación con <code>free -m</code> y <code>ps</code> una vez que esté en marcha.</p>
   <table>
-    <thead><tr><th>Perfil de la aplicación</th><th>Necesidad realista</th><th>Plan de ejemplo (consultado el 18 oct 2026)</th></tr></thead>
+    <thead><tr><th>Perfil de la aplicación</th><th>Necesidad realista</th><th>Plan de ejemplo (precios de Contabo consultados el 23 dic 2026, primeros 24 meses)</th></tr></thead>
     <tbody>
       <tr><td>Una aplicación, tráfico ligero, base de datos en la misma máquina</td><td>2 vCPU, 2 a 4 GB de RAM, 40 GB de disco</td><td>Contabo Cloud VPS 4: 4 vCPU, 8 GB, 100 GB, desde 5,76 EUR/mes</td></tr>
-      <tr><td>Colas + Redis + base de datos, o 2 a 4 aplicaciones</td><td>4 vCPU, 6 a 8 GB de RAM</td><td>Cloud VPS 4 sigue bastando; Cloud VPS 6 (6 vCPU, 12 GB, desde 7,50 EUR/mes) para tener margen</td></tr>
-      <tr><td>Tráfico más alto, trabajos pesados, copia de staging</td><td>6 a 8 vCPU, 12 a 24 GB de RAM</td><td>Cloud VPS 8 (8 vCPU, 24 GB, desde 14 EUR/mes); saca la base de datos aparte más adelante</td></tr>
+      <tr><td>Colas + Redis + base de datos, o 2 a 4 aplicaciones</td><td>4 vCPU, 6 a 8 GB de RAM</td><td>Cloud VPS 4 sigue bastando; Cloud VPS 6 (6 vCPU, 12 GB, desde 7,06 EUR/mes) para tener margen</td></tr>
+      <tr><td>Tráfico más alto, trabajos pesados, copia de staging</td><td>6 a 8 vCPU, 12 a 24 GB de RAM</td><td>Cloud VPS 8 (8 vCPU, 24 GB, desde 12,70 EUR/mes); saca la base de datos aparte más adelante</td></tr>
     </tbody>
   </table>
   <p>¿Quieres una cifra para tu propio tráfico? La <a href="/es/tools/vps-size-calculator?stack=laravel">calculadora de tamaño de VPS</a> se abre con el perfil Laravel seleccionado y muestra cada supuesto que utiliza.</p>
