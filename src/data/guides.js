@@ -155,8 +155,8 @@ export const GUIDES = [
     title: { en: 'VPS price increases in 2026: what a small server costs now' },
     desc: { en: 'Hetzner, OVHcloud and Contabo raised VPS prices in 2026. What 4 GB and 8 GB servers cost now, with the date each price was read, and when you do not need a server at all.' } },
   { slug: 'astro-hosting', cat: 'hosting', cluster: 'deploy', locales: L,
-    title: { en: 'How to host an Astro site: static and SSR options' },
-    desc: { en: 'Static vs server (SSR) output, how adapters work, the build commands, and how to choose a host for each.' } },
+    title: { en: 'Where to host an Astro site: static, SSR, shared hosting or VPS' },
+    desc: { en: 'What web server Astro runs on, static vs SSR output, shared hosting limits, and which host fits each mode.' } },
 ];
 
 export const guidesByDay = () => { const m = {}; for (const g of GUIDES) if (g.day) m[g.day] = g; return m; };

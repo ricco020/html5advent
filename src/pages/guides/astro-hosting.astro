@@ -5,13 +5,13 @@ export const prerender = true; // force static - overrides the prerender=false s
 <Article
   lang="en"
   slug="astro-hosting"
-  title="How to host an Astro site: static and SSR options"
-  description="A practical guide to deploying an Astro site - the difference between static output and server (SSR) output, how adapters work, the build commands, and how to choose a host for each mode."
+  title="Where to host an Astro site: static, SSR, shared hosting or VPS"
+  description="What web server Astro runs on, where to host static output (any host, even Bluehost or cPanel), and what SSR needs: a Node adapter, dist/server and dist/client, and a VPS or serverless host."
   cat="hosting"
   hero="/img/astro-hosting-hero.jpg"
   heroAlt="HTML source code with anchor and list-item tags shown in colour on a dark screen"
   cluster="deploy"
-  updated="2026-11-21"
+  updated="2026-12-24"
 >
   <p><strong>Astro</strong> can ship your site two very different ways, and which one you pick decides where and how you host it. By default Astro builds a folder of plain HTML, CSS and JS - files any static host can serve. But Astro can also run on a server, rendering pages on demand (SSR) for things like authentication, forms or per-request data. This guide explains both output modes, the build commands behind them, how adapters fit in, and how to choose a host for each.</p>
 
@@ -97,6 +97,8 @@ app.use('/', express.static('dist/client/'));
 app.use(ssrHandler);
 app.listen(8080);`}</code></pre>
 
+  <h2>What web server can Astro run on?</h2>
+  <p>With static output, Astro needs no server of its own: <code>dist/</code> is plain files, so Nginx, Apache, Caddy, IIS or any static host and CDN can serve it. With server output, the answer depends on the adapter. <code>@astrojs/node</code> runs on Node.js itself (standalone mode), usually behind Nginx or Caddy as a reverse proxy that handles HTTPS, or inside an existing Express or Fastify app (middleware mode). The Vercel, Netlify and Cloudflare adapters target those platforms' own serverless or edge runtimes instead, so there is no web server for you to manage there.</p>
   <h2>Hosting Astro on shared hosting (Bluehost, cPanel)</h2>
   <p>Static output works on any shared plan: run <code>npm run build</code> on your computer, then upload the <em>contents</em> of <code>dist/</code> (not the folder itself) into <code>public_html/</code> by FTP or the cPanel file manager. Set <code>site</code> in <code>astro.config.mjs</code> to your domain first, and if the site lives in a subfolder, set <code>base</code> to that path so links and assets resolve.</p>
   <p>Server output is the hard part on shared hosting: the Node process has to stay running, and classic shared plans are built for PHP, not for long-lived Node servers. Some cPanel hosts add a "Setup Node.js App" panel, so check that your plan includes it before you pick server output. Otherwise keep the site static, or move to <a href="/guides/best-cheap-vps">a VPS</a> where you run <code>entry.mjs</code> under PM2 as shown above.</p>
