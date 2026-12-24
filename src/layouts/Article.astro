@@ -85,6 +85,15 @@ const schema = graph.length > 1
   : { '@context': 'https://schema.org', ...article };
 
 // Stack guides open the VPS size calculator with their stack preselected (?stack=…).
+const WPC_COPY = {
+  en: { title: 'WordPress site hacked or showing a white screen?', text: 'Run the free online malware scanner first. If it finds something, a 29 EUR diagnosis tells you what is wrong and what to fix.', cta: 'Scan my WordPress site for free' },
+  fr: { title: 'Site WordPress piraté ou en écran blanc ?', text: 'Lancez d’abord le scanner de malware en ligne gratuit. S’il trouve quelque chose, un diagnostic à 29 € vous dit ce qui ne va pas et quoi corriger.', cta: 'Scanner mon site WordPress gratuitement' },
+  es: { title: '¿Sitio WordPress hackeado o con pantalla en blanco?', text: 'Empieza por el escáner de malware en línea gratuito. Si detecta algo, un diagnóstico de 29 € te indica qué falla y qué corregir.', cta: 'Analizar mi sitio WordPress gratis' },
+  de: { title: 'WordPress-Seite gehackt oder weißer Bildschirm?', text: 'Starte zuerst den kostenlosen Online-Malware-Scanner. Findet er etwas, zeigt dir eine Diagnose für 29 €, was falsch ist und was zu beheben ist.', cta: 'Meine WordPress-Seite kostenlos scannen' },
+  it: { title: 'Sito WordPress hackerato o con schermata bianca?', text: 'Inizia con lo scanner malware online gratuito. Se trova qualcosa, una diagnosi da 29 € ti dice cosa non va e cosa correggere.', cta: 'Scansiona gratis il mio sito WordPress' },
+  pt: { title: 'Site WordPress invadido ou com ecrã branco?', text: 'Comece pelo scanner de malware online gratuito. Se encontrar algo, um diagnóstico de 29 € indica o que está errado e o que corrigir.', cta: 'Analisar o meu site WordPress grátis' },
+};
+const WPC = WPC_COPY[lang] || WPC_COPY.en;
 const calcStack = /woocommerce/.test(slug) ? 'woocommerce'
   : /wordpress/.test(slug) ? 'wordpress'
   : /laravel|php/.test(slug) ? 'laravel'
@@ -249,6 +258,15 @@ if (cat !== 'hosting') {
 
     {cluster && <Cta cluster={cluster} locale={lang} badge={ctaBadge} src={slug} pos="bottom" />}
 
+    {/wordpress|woocommerce|php-hosting/.test(slug) && (
+      <aside class="wpcare-cross" data-wpcare-cross>
+        <p class="wpcare-cross-title">{WPC.title}</p>
+        <p>{WPC.text}</p>
+        <a href={`https://wpcarerescue.com/en/wordpress-malware-scanner-online/?utm_source=html5advent&utm_medium=encart&utm_campaign=wpcare-croise&utm_content=${slug}`} rel="noopener">{WPC.cta} &rarr;</a>
+      </aside>
+    )}
+
+
     {Array.isArray(faq) && faq.length > 0 && (
       <section class="faq" aria-label={FAQ_LABEL[lang] || FAQ_LABEL.en}>
         <h2>{FAQ_LABEL[lang] || FAQ_LABEL.en}</h2>
@@ -278,6 +296,9 @@ if (cat !== 'hosting') {
   <style>
     .calc-promo { margin: -1rem 0 2rem; font-family: var(--mono); font-size: .9rem; }
     .calc-promo a { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 3px; }
+    .wpcare-cross { margin: 2rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border, #888); border-radius: 10px; }
+    .wpcare-cross-title { font-weight: 700; margin: 0 0 .4rem; }
+    .wpcare-cross a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
     .article { max-width: 760px; margin: 0 auto; }
     .crumb { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-bottom: 1.5rem; }
     .crumb a { color: var(--accent-blue); text-decoration: none; }
