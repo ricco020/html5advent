@@ -41,6 +41,20 @@ import Article from '../../../layouts/Article.astro';
   </ul>
   <p>Resumen honesto: Contabo es tan seguro como lo configures. Si estas tareas te resultan ajenas, un hosting gestionado te ahorrará problemas. Si las dominas, el modelo de Contabo te da más RAM y disco por euro para el mismo trabajo.</p>
 
+  <h2>¿Contabo incluye base de datos?</h2>
+  <p>En un VPS de Contabo no recibes una base de datos ya configurada: el servidor llega con el sistema operativo desnudo y la base de datos la instalas tú, normalmente en la misma máquina que la aplicación. En Ubuntu o Debian son dos comandos: <code>sudo apt install mariadb-server</code> (compatible con MySQL, lo que pide WordPress) o <code>sudo apt install postgresql</code> (habitual con Laravel, Django o Node.js).</p>
+  <p>Tres ajustes que evitan la mayoría de los sustos:</p>
+  <ul>
+    <li><strong>Que escuche solo en local</strong> (<code>127.0.0.1</code>, el valor por defecto en Debian y Ubuntu) y que el puerto 3306 o 5432 no esté abierto en el cortafuegos.</li>
+    <li><strong>Un usuario por aplicación</strong>, con permisos solo sobre su base, nunca el usuario root de la base de datos en la configuración de la app.</li>
+    <li><strong>Un volcado diario fuera del servidor</strong> (<code>mysqldump</code> o <code>pg_dump</code> copiado a otro proveedor), porque si el VPS falla, la copia en el mismo disco cae con él.</li>
+  </ul>
+  <p>La base de datos es lo que más RAM consume en un VPS pequeño: la <a href="/es/tools/vps-size-calculator">calculadora de tamaño de VPS</a> la tiene en cuenta según tu pila. Si prefieres no administrarla tú, un hosting gestionado la incluye ya configurada.</p>
+
+  <h2>¿Qué es el cargo «Contabo GmbH München» en mi extracto?</h2>
+  <p>Es el cobro de este proveedor alemán de servidores (VPS, servidores dedicados, almacenamiento), que factura desde su sede de Múnich. Para identificarlo, compara el importe y la fecha con las facturas de tu panel de cliente de Contabo: los planes se cobran por periodos y algunos complementos (región, copias, licencias) suman al precio base. Si no tienes cuenta ni reconoces el pedido, habla con tu banco: un cargo que no has autorizado se reclama a la entidad emisora de la tarjeta.</p>
+  <p><a href="/go/contabo?src=contabo-review&amp;pos=faq&amp;l=es" rel="nofollow sponsored">Ver los planes VPS actuales de Contabo</a> (enlace de afiliado).</p>
+
   <h2>El enfoque de «recursos por el precio»</h2>
   <p>La razón principal por la que los desarrolladores recurren a Contabo es el valor. Para un presupuesto dado, sus planes generalmente te entregan más memoria y más disco de los que conseguirías en otro sitio, lo cual es atractivo cuando tu carga de trabajo es genuinamente exigente en recursos - una base de datos junto a un servidor de aplicaciones, una herramienta autoalojada, un entorno de preproducción, o varios sitios pequeños en una misma máquina.</p>
   <p>Una forma útil de leer esto con honestidad: <em>más recursos asignados no es lo mismo que más rendimiento en todas las dimensiones</em>. Una RAM y un almacenamiento generosos son fáciles de cuantificar y fáciles de anunciar. Cosas como el comportamiento sostenido de la CPU bajo carga, el rendimiento de red hacia tu audiencia específica, y cómo trata un proveedor a los «vecinos ruidosos» son más difíciles de poner en una ficha técnica. Contabo te da gran parte de los recursos fáciles de medir; que eso se traduzca en la experiencia que necesitas depende de tu carga de trabajo, así que dimensiona el plan según lo que realmente vayas a ejecutar en lugar de según el número más grande.</p>
