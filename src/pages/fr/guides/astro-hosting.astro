@@ -5,13 +5,13 @@ export const prerender = true; // force static - overrides the prerender=false s
 <Article
   lang="fr"
   slug="astro-hosting"
-  title="Comment héberger un site Astro : options statiques et SSR"
-  description="Un guide pratique pour déployer un site Astro - la différence entre la sortie statique et la sortie serveur (SSR), le fonctionnement des adaptateurs, les commandes de build, et comment choisir un hébergeur pour chaque mode."
+  title="Où héberger un site Astro : statique, SSR, mutualisé ou VPS"
+  description="Sur quel serveur web tourne Astro, où héberger la sortie statique (n’importe quel hébergeur, même Bluehost ou cPanel) et ce qu’exige le SSR : un adaptateur Node, dist/server et dist/client, puis un VPS ou un hébergeur serverless."
   cat="hosting"
   hero="/img/astro-hosting-hero.jpg"
   heroAlt="Code source HTML avec des balises d'ancre et d'élément de liste affichées en couleur sur un écran sombre"
   cluster="deploy"
-  updated="2026-11-21"
+  updated="2026-12-25"
 >
   <p><strong>Astro</strong> peut livrer votre site de deux façons très différentes, et celle que vous choisissez décide où et comment vous l'hébergez. Par défaut, Astro construit un dossier de simples fichiers HTML, CSS et JS - des fichiers que n'importe quel hébergeur statique peut servir. Mais Astro peut aussi tourner sur un serveur, rendant les pages à la demande (SSR) pour des choses comme l'authentification, les formulaires ou les données par requête. Ce guide explique les deux modes de sortie, les commandes de build qui les sous-tendent, comment les adaptateurs s'y intègrent, et comment choisir un hébergeur pour chacun.</p>
 
@@ -96,6 +96,9 @@ const app = express();
 app.use('/', express.static('dist/client/'));
 app.use(ssrHandler);
 app.listen(8080);`}</code></pre>
+
+  <h2>Sur quel serveur web tourne Astro ?</h2>
+  <p>En sortie statique, Astro n’a besoin d’aucun serveur à lui : <code>dist/</code> ne contient que des fichiers, que Nginx, Apache, Caddy, IIS ou n’importe quel hébergeur statique et CDN peut servir. En sortie serveur, tout dépend de l’adaptateur. <code>@astrojs/node</code> tourne sur Node.js lui-même (mode standalone), le plus souvent derrière Nginx ou Caddy en proxy inverse qui gère le HTTPS, ou à l’intérieur d’une application Express ou Fastify existante (mode middleware). Les adaptateurs Vercel, Netlify et Cloudflare visent à la place l’environnement serverless ou edge de ces plateformes : il n’y a alors aucun serveur web à administrer.</p>
 
   <h2>Héberger Astro sur un hébergement mutualisé (Bluehost, cPanel)</h2>
   <p>La sortie statique fonctionne sur n'importe quelle offre mutualisée : lancez <code>npm run build</code> sur votre ordinateur, puis envoyez le <em>contenu</em> de <code>dist/</code> (pas le dossier lui-même) dans <code>public_html/</code> par FTP ou par le gestionnaire de fichiers cPanel. Réglez d'abord <code>site</code> dans <code>astro.config.mjs</code> sur votre domaine, et si le site vit dans un sous-dossier, réglez <code>base</code> sur ce chemin pour que liens et ressources se résolvent.</p>

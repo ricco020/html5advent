@@ -5,13 +5,13 @@ export const prerender = true; // force static - overrides the prerender=false s
 <Article
   lang="it"
   slug="astro-hosting"
-  title="Come ospitare un sito Astro: opzioni statiche e SSR"
-  description="Una guida pratica al deploy di un sito Astro - la differenza tra output statico e output server (SSR), come funzionano gli adattatori, i comandi di build, e come scegliere un host per ciascuna modalità."
+  title="Dove ospitare un sito Astro: statico, SSR, hosting condiviso o VPS"
+  description="Su quale server web gira Astro, dove ospitare l’output statico (qualsiasi host, anche Bluehost o cPanel) e cosa serve per l’SSR: un adattatore Node, dist/server e dist/client, e un VPS o un host serverless."
   cat="hosting"
   hero="/img/astro-hosting-hero.jpg"
   heroAlt="Codice sorgente HTML con tag di ancora ed elemento di lista mostrati a colori su uno schermo scuro"
   cluster="deploy"
-  updated="2026-11-21"
+  updated="2026-12-25"
 >
   <p><strong>Astro</strong> può consegnare il tuo sito in due modi molto diversi, e quello che scegli decide dove e come lo ospiti. Per impostazione predefinita Astro costruisce una cartella di semplici file HTML, CSS e JS - file che qualsiasi host statico può servire. Ma Astro può anche girare su un server, renderizzando le pagine su richiesta (SSR) per cose come autenticazione, moduli o dati per richiesta. Questa guida spiega entrambe le modalità di output, i comandi di build che vi stanno dietro, come si inseriscono gli adattatori, e come scegliere un host per ciascuna.</p>
 
@@ -96,6 +96,9 @@ const app = express();
 app.use('/', express.static('dist/client/'));
 app.use(ssrHandler);
 app.listen(8080);`}</code></pre>
+
+  <h2>Su quale server web gira Astro?</h2>
+  <p>Con l’output statico Astro non ha bisogno di un proprio server: <code>dist/</code> contiene solo file, quindi Nginx, Apache, Caddy, IIS o qualsiasi host statico e CDN possono servirli. Con l’output server la risposta dipende dall’adattatore. <code>@astrojs/node</code> gira direttamente su Node.js (modalità standalone), di solito dietro Nginx o Caddy come reverse proxy che gestisce l’HTTPS, oppure dentro un’app Express o Fastify esistente (modalità middleware). Gli adattatori Vercel, Netlify e Cloudflare puntano invece al runtime serverless o edge di quelle piattaforme, quindi lì non c’è alcun server web da gestire.</p>
 
   <h2>Ospitare Astro su hosting condiviso (Bluehost, cPanel)</h2>
   <p>L'output statico funziona su qualsiasi piano condiviso: esegui <code>npm run build</code> sul tuo computer, poi carica il <em>contenuto</em> di <code>dist/</code> (non la cartella stessa) in <code>public_html/</code> via FTP o con il file manager di cPanel. Prima imposta <code>site</code> in <code>astro.config.mjs</code> sul tuo dominio e, se il sito sta in una sottocartella, imposta <code>base</code> su quel percorso perché link e risorse funzionino.</p>
