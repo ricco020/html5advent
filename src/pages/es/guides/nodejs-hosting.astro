@@ -120,6 +120,7 @@ app.listen(port, () => {
     </tbody>
   </table>
   <p>Los precios de Contabo son los de lista a 24 meses sin IVA, leídos el 23 de diciembre de 2026 (ver el <a href="/es/guides/contabo-review">análisis de Contabo</a>). La columna de Railway es solo el uso: la suscripción de 5 $ ya está incluida porque se descuenta del uso. Tu cifra real depende de la memoria que retiene tu proceso: mira <code>process.memoryUsage().rss</code> con carga normal, o estímala con la <a href="/es/tools/vps-size-calculator">calculadora de tamaño de VPS</a>.</p>
+  <p><a href="/go/contabo?src=nodejs-hosting&amp;pos=cost-table&amp;l=es" rel="nofollow sponsored">Ver los precios actuales de Cloud VPS de Contabo</a> (enlace de afiliado).</p>
   <p>Lo que paga la PaaS: builds con <code>git push</code>, reinicios, TLS y escalado sin servidor que mantener. Lo que cuesta el ahorro del VPS: una hora de instalación (Node LTS, PM2, Nginx, Certbot, como arriba) y luego las actualizaciones del sistema y las copias. Regla práctica: por debajo de unos 0,25 GB de RAM constante, o para un prototipo, la PaaS sale más barata en tiempo. Cuando la app retiene 1 GB o más todo el día, un VPS cuesta una fracción de la factura por uso.</p>
 
   <h2>¿Qué opción encaja?</h2>
