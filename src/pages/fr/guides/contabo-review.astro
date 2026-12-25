@@ -4,8 +4,8 @@ import Article from '../../../layouts/Article.astro';
 <Article
   lang="fr"
   slug="contabo-review"
-  title="Avis Contabo : est-ce un bon VPS pour les projets web ?"
-  description="Avis Contabo : hébergeur allemand (Munich, 2003), est-il sûr, regard honnête sur Contabo comme hébergeur VPS pour sites et applications - son positionnement ressources-pour-le-prix, le type d'offres qu'il vend, les compromis à peser et à qui il convient réellement."
+  title="Contabo : c’est quoi, à quoi ça sert, est-ce sûr ? (avis 2026)"
+  description="Contabo est un hébergeur allemand (Munich, 2003) de VPS non infogérés. À quoi il sert, qui est Contabo GmbH, s’il est sûr, s’il inclut une base de données, le prélèvement « Contabo GmbH » sur votre relevé et pour qui il ne convient pas."
   cat="hosting"
   hero="/img/contabo-review-hero.jpg"
   heroAlt="Serveurs argentés montés en rack empilés dans une armoire, éclairés en bleu, une unité affichant un voyant rouge"
@@ -13,6 +13,17 @@ import Article from '../../../layouts/Article.astro';
   commerce={{ type: 'product', key: 'contabo', software: true, offers: true }}
 >
   <p><strong>Contabo</strong> est une entreprise d'hébergement allemande qui a bâti sa réputation sur une seule chose : beaucoup de ressources brutes pour un prix mensuel bas. Si vous avez déjà cherché un VPS, vous avez sans doute vu ses offres affichées avec sensiblement plus de RAM, de vCPU et de disque que des concurrents au tarif comparable. Ce positionnement est réel, mais « plus de specs par euro » n'est qu'une partie de l'histoire. Cet avis examine ce que Contabo propose réellement, où il s'inscrit et les compromis qu'il vaut la peine de comprendre avant de s'engager - sans inventer de benchmarks ni prétendre l'avoir utilisé pendant des mois.</p>
+
+
+  <h2>À quoi sert Contabo ?</h2>
+  <p>En pratique, un VPS Contabo héberge ce qui demande un serveur à soi avec accès root, là où un hébergement mutualisé ne le permet pas ou ne suffit plus :</p>
+  <ul>
+    <li><strong>Des sites WordPress ou WooCommerce</strong> avec plus de contrôle qu’en mutualisé (cache à vous, plusieurs sites sur la même machine).</li>
+    <li><strong>Des applications Node.js, PHP (Laravel), Python ou Docker</strong> qui ont besoin d’un processus permanent, d’une base de données et d’un proxy inverse.</li>
+    <li><strong>Des outils auto-hébergés</strong> : n8n, Nextcloud, un serveur VPN WireGuard, des tableaux de bord d’analyse, des environnements de préproduction.</li>
+    <li><strong>Des sauvegardes et archives</strong> sur la gamme VPS-stockage, quand l’espace compte plus que la puissance.</li>
+  </ul>
+  <p>Ce n’est pas le bon choix si vous voulez un site clé en main sans ligne de commande : un hébergement infogéré convient mieux. Pour savoir quelle offre couvre votre cas, le <a href="/fr/tools/vps-size-calculator">calculateur de taille de VPS</a> estime RAM, CPU et disque selon votre pile et votre trafic, et affiche l’offre Contabo correspondante.</p>
 
   <h2>Ce qu'est Contabo</h2>
   <p>Contabo vend des <strong>serveurs privés virtuels non managés</strong>, aux côtés de VPS orientés stockage, de serveurs dédiés et de stockage objet. C'est un fournisseur européen dont le siège est en Allemagne, et il a étendu au fil des ans son empreinte de centres de données à plusieurs régions d'Europe, d'Amérique du Nord, d'Asie et au-delà. La proposition de base est constante : des allocations généreuses de CPU, de mémoire et de stockage à des prix qui tendent à sous-coter les noms mieux établis.</p>
@@ -30,6 +41,19 @@ import Article from '../../../layouts/Article.astro';
     <li><strong>Les sauvegardes :</strong> ne les supposez pas incluses. Regardez dans le récapitulatif de commande si votre offre a des sauvegardes automatiques ou si c'est une option payante, et gardez de toute façon une copie chez un autre fournisseur.</li>
   </ul>
   <p>Avis honnête : Contabo est aussi sûr que la configuration que vous lui donnez. Si ces tâches vous sont étrangères, un hébergement managé vous évitera des ennuis. Si vous les maîtrisez, Contabo vous donne plus de RAM et de disque par euro pour le même travail.</p>
+
+
+  <h2>Contabo inclut-il une base de données ?</h2>
+  <p>Un VPS Contabo n’a pas de base de données déjà configurée : le serveur arrive avec un système nu et vous installez la base vous-même, en général sur la même machine que l’application. Sous Ubuntu ou Debian, une commande suffit : <code>sudo apt install mariadb-server</code> (compatible MySQL, ce que demande WordPress) ou <code>sudo apt install postgresql</code> (courant avec Laravel, Django ou Node.js).</p>
+  <ul>
+    <li><strong>Écoute en local seulement</strong> (<code>127.0.0.1</code>, la valeur par défaut sous Debian et Ubuntu), port 3306 ou 5432 fermé dans le pare-feu.</li>
+    <li><strong>Un utilisateur par application</strong>, avec des droits sur sa seule base, jamais l’utilisateur root de la base dans la configuration de l’application.</li>
+    <li><strong>Une sauvegarde quotidienne hors du serveur</strong> (<code>mysqldump</code> ou <code>pg_dump</code> copié chez un autre fournisseur), car si le VPS tombe, une copie sur le même disque tombe avec lui.</li>
+  </ul>
+
+  <h2>Qu’est-ce que le prélèvement « Contabo GmbH München » sur mon relevé ?</h2>
+  <p>C’est le paiement à cet hébergeur allemand de serveurs (VPS, serveurs dédiés, stockage), qui facture depuis son siège de Munich. Pour l’identifier, comparez le montant et la date avec les factures de votre espace client Contabo : les offres se paient par période et certaines options (région, sauvegardes, licences) s’ajoutent au prix de base. Si vous n’avez pas de compte et ne reconnaissez pas la commande, contactez votre banque : un paiement que vous n’avez pas autorisé se conteste auprès de l’émetteur de la carte.</p>
+  <p><a href="/go/contabo?src=contabo-review&amp;pos=faq&amp;l=fr" rel="nofollow sponsored">Voir les offres VPS actuelles de Contabo</a> (lien affilié).</p>
 
   <h2>L'angle « des ressources pour le prix »</h2>
   <p>La raison phare pour laquelle les développeurs se tournent vers Contabo, c'est le rapport qualité-prix. Pour un budget donné, ses offres vous accordent généralement plus de mémoire et plus de disque que vous n'en obtiendriez ailleurs, ce qui est attrayant lorsque votre charge de travail est réellement gourmande en ressources - une base de données aux côtés d'un serveur applicatif, un outil auto-hébergé, un environnement de préproduction, ou plusieurs petits sites sur une même machine.</p>

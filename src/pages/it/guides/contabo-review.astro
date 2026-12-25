@@ -4,8 +4,8 @@ import Article from '../../../layouts/Article.astro';
 <Article
   lang="it"
   slug="contabo-review"
-  title="Recensione di Contabo: è un buon VPS per progetti web?"
-  description="Uno sguardo onesto e senza esagerazioni su Contabo come hosting VPS per siti e applicazioni - il suo posizionamento risorse-per-il-prezzo, il tipo di offerte che vende, i compromessi da valutare e a chi si adatta davvero."
+  title="Cos'è Contabo? A cosa serve, è sicuro, recensione onesta (2026)"
+  description="Contabo è un provider tedesco (Monaco di Baviera, 2003) di VPS non gestiti. A cosa serve, chi è Contabo GmbH, se è sicuro, se include un database, l’addebito «Contabo GmbH» sull’estratto conto e per chi non è adatto."
   cat="hosting"
   hero="/img/contabo-review-hero.jpg"
   heroAlt="Server argentati montati a rack impilati in un armadio, illuminati di blu, con un'unità che mostra una spia rossa"
@@ -14,9 +14,45 @@ import Article from '../../../layouts/Article.astro';
 >
   <p><strong>Contabo</strong> è un'azienda di hosting tedesca che ha costruito la sua reputazione su una sola cosa: molte risorse grezze a un prezzo mensile basso. Se hai mai cercato un VPS, probabilmente hai visto i suoi piani elencati con sensibilmente più RAM, vCPU e disco rispetto a concorrenti di prezzo simile. Questo posizionamento è reale, ma «più specifiche per euro» è solo una parte della storia. Questa recensione esamina ciò che Contabo offre davvero, dove si colloca e i compromessi che vale la pena comprendere prima di impegnarsi - senza inventare benchmark né fingere di averlo usato per mesi.</p>
 
+
+  <h2>A cosa serve Contabo?</h2>
+  <p>In pratica un VPS Contabo ospita ciò che richiede un server proprio con accesso root, dove l’hosting condiviso non lo consente o non basta:</p>
+  <ul>
+    <li><strong>Siti WordPress o WooCommerce</strong> con più controllo rispetto all’hosting condiviso (cache propria, più siti sulla stessa macchina).</li>
+    <li><strong>App Node.js, PHP (Laravel), Python o Docker</strong> che richiedono un processo sempre attivo, un database e un reverse proxy.</li>
+    <li><strong>Strumenti self-hosted</strong>: n8n, Nextcloud, un server VPN WireGuard, dashboard di analytics, ambienti di staging.</li>
+    <li><strong>Backup e archivi</strong> sulla linea VPS storage, quando conta più lo spazio della potenza.</li>
+  </ul>
+  <p>Non fa per te se vuoi un sito pronto senza toccare la riga di comando: lì è meglio un hosting gestito. Per sapere quale piano copre il tuo caso, il <a href="/it/tools/vps-size-calculator">calcolatore di dimensione VPS</a> stima RAM, CPU e disco per stack e traffico e mostra il piano Contabo corrispondente.</p>
+
   <h2>Cos'è Contabo</h2>
   <p>Contabo vende <strong>server privati virtuali non gestiti</strong>, accanto a piani VPS orientati allo storage, server dedicati e object storage. È un fornitore europeo con sede in Germania e nel corso degli anni ha ampliato la sua presenza di data center a diverse regioni in Europa, Nord America, Asia e oltre. La proposta di base è costante: allocazioni generose di CPU, memoria e storage a prezzi che tendono a sottoquotare i nomi più noti.</p>
   <p>Poiché i piani VPS sono non gestiti, ottieni un sistema operativo nudo e accesso root - e la responsabilità di proteggerlo, aggiornarlo e mantenerlo è tua. È normale per questa categoria, ma è la prima cosa da chiarire: Contabo è rivolto a persone a proprio agio sulla riga di comando, non a chi vuole un'esperienza completamente assistita e gestita.</p>
+
+
+  <h2>Di dov’è Contabo? Chi è Contabo GmbH?</h2>
+  <p>Contabo è tedesca: la società è <strong>Contabo GmbH</strong>, fondata nella primavera del 2003 a <strong>Monaco di Baviera</strong>, dove ha ancora la sede legale (secondo la pagina «About us» e le note legali). I primi data center erano in Germania (Monaco e Norimberga). Il primo fuori dall’Europa ha aperto nel 2020, e oggi offre regioni negli Stati Uniti (centro, est e ovest) e in Asia-Pacifico. L’elenco esatto cambia: controlla il selettore di località al momento dell’ordine, perché alcune regioni hanno un sovrapprezzo mensile.</p>
+  <p>Conseguenza pratica: il contratto è con una società dell’Unione europea, quindi il GDPR si applica ai dati che ospiti, anche se scegli una regione fuori dall’Europa.</p>
+
+  <h2>Contabo è sicuro per un VPS?</h2>
+  <ul>
+    <li><strong>Cosa include Contabo:</strong> una protezione DDoS gratuita per tutti i clienti, attiva automaticamente sui server. Contabo stessa precisa nella sua pagina DDoS che non è una garanzia contro qualsiasi attacco.</li>
+    <li><strong>Cosa spetta a te:</strong> tutto ciò che avviene dentro il server. Un VPS non gestito arriva con il sistema nudo, quindi la sicurezza reale dipende da cinque compiti: accesso SSH con chiave (e login root con password disattivato), un firewall (<code>ufw</code> con solo le porte 22, 80 e 443), aggiornamenti di sicurezza automatici, app eseguite con un utente senza privilegi e backup fuori dal server.</li>
+    <li><strong>I backup:</strong> non darli per scontati. Verifica nel riepilogo dell’ordine se il tuo piano ha backup automatici o se sono un componente aggiuntivo a pagamento, e in ogni caso tieni una copia presso un altro provider.</li>
+  </ul>
+  <p>In sintesi: Contabo è sicuro quanto lo configuri. Se questi compiti ti sono estranei, un hosting gestito ti eviterà problemi. Se li padroneggi, Contabo ti dà più RAM e disco per euro per lo stesso lavoro.</p>
+
+  <h2>Contabo include un database?</h2>
+  <p>Un VPS Contabo non ha un database già configurato: il server arriva con il sistema operativo nudo e il database lo installi tu, di solito sulla stessa macchina dell’app. Su Ubuntu o Debian basta un comando: <code>sudo apt install mariadb-server</code> (compatibile MySQL, quello che chiede WordPress) oppure <code>sudo apt install postgresql</code> (comune con Laravel, Django o Node.js).</p>
+  <ul>
+    <li><strong>In ascolto solo in locale</strong> (<code>127.0.0.1</code>, il valore predefinito su Debian e Ubuntu), con la porta 3306 o 5432 chiusa nel firewall.</li>
+    <li><strong>Un utente per app</strong>, con permessi solo sul proprio database, mai l’utente root del database nella configurazione dell’app.</li>
+    <li><strong>Un dump giornaliero fuori dal server</strong> (<code>mysqldump</code> o <code>pg_dump</code> copiato presso un altro provider), perché se il VPS si guasta, la copia sullo stesso disco se ne va con lui.</li>
+  </ul>
+
+  <h2>Cos’è l’addebito «Contabo GmbH München» sull’estratto conto?</h2>
+  <p>È il pagamento a questo provider tedesco di server (VPS, server dedicati, storage), che fattura dalla sede di Monaco. Per identificarlo, confronta importo e data con le fatture nel tuo pannello clienti Contabo: i piani si pagano per periodo e alcuni componenti aggiuntivi (regione, backup, licenze) si sommano al prezzo base. Se non hai un account e non riconosci l’ordine, rivolgiti alla tua banca: un addebito non autorizzato si contesta presso l’emittente della carta.</p>
+  <p><a href="/go/contabo?src=contabo-review&amp;pos=faq&amp;l=it" rel="nofollow sponsored">Vedi i piani VPS attuali di Contabo</a> (link di affiliazione).</p>
 
   <h2>L'angolo «risorse per il prezzo»</h2>
   <p>Il motivo principale per cui gli sviluppatori scelgono Contabo è il valore. Per un dato budget, i suoi piani in genere ti consegnano più memoria e più disco di quanti ne otterresti altrove, il che è attraente quando il tuo carico di lavoro è genuinamente affamato di risorse - un database accanto a un server applicativo, uno strumento self-hosted, un ambiente di staging, o diversi piccoli siti su una stessa macchina.</p>

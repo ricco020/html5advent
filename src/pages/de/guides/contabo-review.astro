@@ -4,8 +4,8 @@ import Article from '../../../layouts/Article.astro';
 <Article
   lang="de"
   slug="contabo-review"
-  title="Contabo im Test: ein guter VPS für Web-Projekte?"
-  description="Ein ehrlicher, hype-freier Blick auf Contabo als VPS-Hoster für Websites und Apps - seine Ressourcen-für-den-Preis-Positionierung, die Art der angebotenen Tarife, die abzuwägenden Kompromisse und für wen er wirklich passt."
+  title="Was ist Contabo? Wofür man es nutzt, wie sicher es ist (Test 2026)"
+  description="Contabo ist ein deutscher Anbieter (München, 2003) von unmanaged VPS. Wofür man Contabo nutzt, wer die Contabo GmbH ist, wie sicher es ist, ob eine Datenbank dabei ist, die Abbuchung „Contabo GmbH“ auf dem Kontoauszug und für wen es nicht passt."
   cat="hosting"
   hero="/img/contabo-review-hero.jpg"
   heroAlt="Silberne rackmontierte Server in einem Schrank gestapelt, blau beleuchtet, eine Einheit mit roter Anzeigeleuchte"
@@ -14,9 +14,48 @@ import Article from '../../../layouts/Article.astro';
 >
   <p><strong>Contabo</strong> ist ein deutsches Hosting-Unternehmen, das seinen Ruf auf einer Sache aufgebaut hat: viele rohe Ressourcen zu einem niedrigen monatlichen Preis. Wenn Sie schon einmal einen VPS gesucht haben, haben Sie seine Tarife wahrscheinlich mit deutlich mehr RAM, vCPUs und Speicher als bei ähnlich teuren Wettbewerbern gesehen. Diese Positionierung ist real, aber „mehr Specs pro Euro" ist nur ein Teil der Geschichte. Dieser Test betrachtet, was Contabo tatsächlich bietet, wo es passt und welche Kompromisse es wert sind, verstanden zu werden, bevor man sich bindet - ohne Benchmarks zu erfinden oder vorzugeben, es monatelang genutzt zu haben.</p>
 
+
+  <h2>Wofür wird Contabo genutzt?</h2>
+  <p>In der Praxis hostet ein Contabo-VPS Dinge, die einen eigenen Server mit Root-Zugriff brauchen, wo Shared Hosting nicht erlaubt ist oder nicht reicht:</p>
+  <ul>
+    <li><strong>WordPress- oder WooCommerce-Seiten</strong> mit mehr Kontrolle als im Shared Hosting (eigener Cache, mehrere Seiten auf einer Maschine).</li>
+    <li><strong>Node.js-, PHP- (Laravel), Python- oder Docker-Apps</strong>, die einen dauerhaft laufenden Prozess, eine Datenbank und einen Reverse Proxy brauchen.</li>
+    <li><strong>Selbst gehostete Tools</strong>: n8n, Nextcloud, ein WireGuard-VPN-Server, Analytics-Dashboards, Staging-Umgebungen.</li>
+    <li><strong>Backups und Archive</strong> auf der Storage-VPS-Linie, wenn Speicherplatz wichtiger ist als Rechenleistung.</li>
+  </ul>
+  <p>Nicht geeignet ist Contabo, wenn Sie eine fertige Website ohne Kommandozeile wollen: Dafür passt Managed Hosting besser. Welcher Tarif Ihren Fall abdeckt, schätzt der <a href="/de/tools/vps-size-calculator">VPS-Größenrechner</a> nach Stack und Traffic (RAM, CPU, Speicher) und zeigt den passenden Contabo-Tarif.</p>
+
   <h2>Was Contabo ist</h2>
   <p>Contabo verkauft <strong>unmanaged Virtual Private Server</strong>, neben speicherorientierten VPS-Tarifen, dedizierten Servern und Objektspeicher. Es ist ein europäischer Anbieter mit Hauptsitz in Deutschland und hat seine Rechenzentrums-Präsenz über die Jahre auf mehrere Regionen in Europa, Nordamerika, Asien und darüber hinaus ausgeweitet. Das Kernversprechen ist konstant: großzügige CPU-, Speicher- und Festplatten-Zuweisungen zu Preisen, die tendenziell unter den bekannteren Namen liegen.</p>
   <p>Da die VPS-Tarife unmanaged sind, erhalten Sie ein nacktes Betriebssystem und Root-Zugriff - und die Verantwortung, es abzusichern, zu patchen und zu warten, liegt bei Ihnen. Das ist in dieser Kategorie normal, aber es ist das Erste, worüber man sich im Klaren sein sollte: Contabo richtet sich an Menschen, die sich auf der Kommandozeile wohlfühlen, nicht an jemanden, der eine vollständig betreute, gemanagte Erfahrung möchte.</p>
+
+
+  <h2>Woher kommt Contabo? Wer ist die Contabo GmbH?</h2>
+  <p>Contabo ist deutsch: Das Unternehmen ist die <strong>Contabo GmbH</strong>, gegründet im Frühjahr 2003 in <strong>München</strong>, wo bis heute der Firmensitz ist (laut „About us“-Seite und Impressum). Die ersten Rechenzentren standen in Deutschland (München und Nürnberg). Das erste außerhalb Europas wurde 2020 eröffnet, heute gibt es Regionen in den USA (Mitte, Ost und West) und im asiatisch-pazifischen Raum. Die genaue Liste ändert sich: Prüfen Sie die Standortauswahl bei der Bestellung, denn manche Regionen kosten einen monatlichen Aufpreis.</p>
+  <p>Praktische Folge: Ihr Vertragspartner ist ein Unternehmen in der EU, die DSGVO gilt also für die gehosteten Daten, auch wenn Sie eine Region außerhalb Europas wählen.</p>
+
+  <h2>Ist Contabo sicher für einen VPS?</h2>
+  <p>Trennen Sie, was Contabo übernimmt, von dem, was bei Ihnen liegt:</p>
+  <ul>
+    <li><strong>Was Contabo mitliefert:</strong> einen kostenlosen DDoS-Schutz für alle Kunden, der auf den Servern automatisch aktiv ist. Contabo schreibt auf seiner DDoS-Seite selbst, dass er keine Garantie gegen jeden Angriff ist.</li>
+    <li><strong>Was bei Ihnen liegt:</strong> alles innerhalb des Servers. Ein unmanaged VPS kommt als nacktes System, echte Sicherheit hängt also an fünf Aufgaben: SSH-Login per Schlüssel (Root-Login per Passwort aus), eine Firewall (<code>ufw</code> nur mit den Ports 22, 80 und 443), automatische Sicherheitsupdates, Apps unter einem Benutzer ohne Root-Rechte und Backups außerhalb des Servers.</li>
+    <li><strong>Backups:</strong> Gehen Sie nicht davon aus, dass sie enthalten sind. Prüfen Sie in der Bestellübersicht, ob Ihr Tarif automatische Backups hat oder ob sie ein kostenpflichtiges Add-on sind, und halten Sie in jedem Fall eine Kopie bei einem anderen Anbieter.</li>
+  </ul>
+  <p>Ehrliches Fazit: Contabo ist so sicher, wie Sie ihn einrichten. Sind Ihnen diese Aufgaben fremd, erspart Ihnen Managed Hosting Ärger. Beherrschen Sie sie, bekommen Sie bei Contabo mehr RAM und Speicher pro Euro für dieselbe Arbeit.</p>
+
+  <h2>Ist bei Contabo eine Datenbank dabei?</h2>
+  <p>Ein Contabo-VPS hat keine fertig eingerichtete Datenbank: Der Server kommt mit nacktem Betriebssystem, die Datenbank installieren Sie selbst, meist auf derselben Maschine wie die App. Unter Ubuntu oder Debian genügt ein Befehl: <code>sudo apt install mariadb-server</code> (MySQL-kompatibel, was WordPress braucht) oder <code>sudo apt install postgresql</code> (üblich bei Laravel, Django oder Node.js).</p>
+  <p>Drei Einstellungen verhindern die meisten Überraschungen:</p>
+  <ul>
+    <li><strong>Nur lokal lauschen</strong> (<code>127.0.0.1</code>, Standard unter Debian und Ubuntu), Port 3306 oder 5432 in der Firewall geschlossen.</li>
+    <li><strong>Ein Datenbankbenutzer pro App</strong>, mit Rechten nur auf die eigene Datenbank, nie der Root-Benutzer der Datenbank in der App-Konfiguration.</li>
+    <li><strong>Ein täglicher Dump außerhalb des Servers</strong> (<code>mysqldump</code> oder <code>pg_dump</code> zu einem anderen Anbieter kopiert), denn fällt der VPS aus, fällt eine Kopie auf derselben Platte mit aus.</li>
+  </ul>
+  <p>Die Datenbank verbraucht auf einem kleinen VPS den meisten RAM: Der <a href="/de/tools/vps-size-calculator">VPS-Größenrechner</a> berücksichtigt sie je nach Stack. Wer sie nicht selbst betreuen will, bekommt bei Managed Hosting eine fertig eingerichtete.</p>
+
+  <h2>Was ist die Abbuchung „Contabo GmbH München“ auf meinem Kontoauszug?</h2>
+  <p>Es ist die Zahlung an diesen deutschen Serveranbieter (VPS, dedizierte Server, Speicher), der vom Firmensitz in München aus abrechnet. Zum Zuordnen vergleichen Sie Betrag und Datum mit den Rechnungen in Ihrem Contabo-Kundenpanel: Tarife werden pro Laufzeit abgerechnet, und manche Add-ons (Region, Backups, Lizenzen) kommen zum Grundpreis hinzu. Haben Sie kein Konto und erkennen die Bestellung nicht, wenden Sie sich an Ihre Bank: Eine nicht autorisierte Abbuchung reklamieren Sie bei Ihrer Bank oder dem Kartenaussteller.</p>
+  <p><a href="/go/contabo?src=contabo-review&amp;pos=faq&amp;l=de" rel="nofollow sponsored">Aktuelle VPS-Tarife von Contabo ansehen</a> (Affiliate-Link).</p>
 
   <h2>Der Aspekt „Ressourcen für den Preis"</h2>
   <p>Der Hauptgrund, warum Entwickler zu Contabo greifen, ist das Preis-Leistungs-Verhältnis. Für ein gegebenes Budget liefern seine Tarife in der Regel mehr Speicher und mehr Festplatte, als Sie anderswo bekämen, was attraktiv ist, wenn Ihre Last wirklich ressourcenhungrig ist - eine Datenbank neben einem Anwendungsserver, ein selbstgehostetes Tool, eine Staging-Umgebung oder mehrere kleine Sites auf einer Maschine.</p>
