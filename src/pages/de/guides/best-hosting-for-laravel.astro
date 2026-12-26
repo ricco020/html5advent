@@ -6,7 +6,7 @@ import Article from '../../../layouts/Article.astro';
   slug="best-hosting-for-laravel"
   title="Laravel-Hosting 2026: so hosten Sie eine Laravel-App (VPS, Forge, Cloud)"
   description="So hosten Sie eine Laravel-App: die vier Optionen mit echten Preisen im Vergleich (Shared-Hosting, Laravel Cloud, Forge oder Ploi auf einem VPS, reiner VPS), die PHP-Versionen für Laravel 12 und 13, ein vollständiger Deployment-Durchgang und ein Redeploy-Skript."
-  updated="2026-12-24"
+  updated="2026-12-26"
   cat="hosting"
   hero="/img/best-hosting-for-laravel-hero.jpg"
   heroAlt="Ein Entwickler mit Kopfhörern arbeitet an einem Schreibtisch vor einem Monitor voller Code, mit an die Wand dahinter projiziertem Code"
@@ -79,6 +79,13 @@ sudo chmod -R ug+rwX storage bootstrap/cache`}</code></pre>
   <pre><code>{`git clone https://github.com/you/your-app.git /var/www/app
 cd /var/www/app
 composer install --no-dev --optimize-autoloader`}</code></pre>
+
+  <h3>React- oder Vue-Frontend: die Vite-Assets bauen</h3>
+  <p>Nutzt die Anwendung das React- oder Vue-Starter-Kit (Inertia) oder ein anderes mit Vite gebautes Frontend, liefert Laravel die kompilierten Dateien aus <code>public/build/</code> aus, und die Direktive <code>@vite</code> liest <code>public/build/manifest.json</code>, um sie zu finden. Ohne diesen Build bricht jede Seite mit dem Fehler <em>Vite manifest not found</em> ab. Node.js wird nur für diesen Build gebraucht:</p>
+  <pre><code>{`npm ci
+npm run build`}</code></pre>
+  <p>Auf einem VPS mit 1 bis 2 GB RAM kann <code>npm run build</code> der Speicher ausgehen, während PHP-FPM und die Datenbank laufen. Legen Sie Swap an, oder bauen Sie in Ihrer CI und kopieren Sie <code>public/build/</code> auf den Server: Dann muss Node auf dem Server gar nicht installiert sein.</p>
+  <p>Serverseitiges Rendering mit Inertia (SSR) ist die Ausnahme, denn dabei läuft ein Node-Prozess neben PHP. Bauen Sie es mit <code>npm run build:ssr</code> und halten Sie <code>php artisan inertia:start-ssr</code> mit Supervisor am Leben, genau wie den Queue-Worker aus Schritt 5 (<code>command=php /var/www/app/artisan inertia:start-ssr</code>). Rechnen Sie diesen Node-Prozess beim Dimensionieren des Servers weiter unten in den RAM ein.</p>
 
   <h3>2. Die Umgebung konfigurieren</h3>
   <p>Laravel liest die Konfiguration aus einer <code>.env</code>-Datei, die <strong>niemals in git eingecheckt wird</strong>. Kopieren Sie das Beispiel, generieren Sie den App-Schlüssel und tragen Sie die echten Werte ein:</p>
