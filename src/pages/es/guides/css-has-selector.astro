@@ -111,7 +111,7 @@ li:not(:has(a.active)) {
   <h2>Preguntas frecuentes</h2>
   <p><strong>¿Cómo selecciono un padre solo si un hijo tiene una clase?</strong> Escribe <code>.padre:has(.clase-hijo)</code>, o <code>.padre:has(&gt; .clase-hijo)</code> para limitarlo a hijos directos.</p>
   <p><strong>¿Es :has() realmente el selector de padre de CSS?</strong> En la práctica si, y más. Selecciona un ancestro según sus descendientes, que es el caso de uso clásico del "selector de padre", pero como acepta combinadores también puede seleccionar según los hermanos siguientes, así que se describe mejor como un selector relacional.</p>
-  <p><strong>¿Puedo usar :has() en producción en 2026?</strong> Para la mayoría de los sitios, si: es compatible con las versiones actuales de todos los navegadores principales. Úsalo como una mejora progresiva si necesitas dar soporte a navegadores muy antiguos.</p>
+  <p><strong>¿Puedo usar :has() en producción en 2026?</strong> Para la mayoría de los sitios, sí: es compatible con las versiones actuales de todos los navegadores principales. Úsalo como una mejora progresiva si necesitas dar soporte a navegadores muy antiguos.</p>
   <p><strong>¿:has() perjudica el rendimiento?</strong> Rara vez, si mantienes los selectores acotados. Comprobaciones :has() extremadamente amplias, a nivel de todo el documento, en páginas grandes que cambian constantemente pueden añadir coste, pero el uso a nivel de componente va bien.</p>
 
   <p>Para más CSS moderno, consulta nuestras guías sobre <a href="/es/guides/css-nesting">anidamiento nativo de CSS</a> y <a href="/es/guides/css-container-queries">container queries</a>.</p>
